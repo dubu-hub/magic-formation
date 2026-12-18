@@ -1,0 +1,9 @@
+# 快照保留源工程原始换行，不转换资源文件。
+* -text
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.wav binary
+*.otf binary
+*.ttf binary

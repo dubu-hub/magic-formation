@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1a1016"><title>魔法布阵 · 魔法决斗</title>
+<!-- @LICENSE@ -->
+<style>
+@font-face{font-family:Folio;font-weight:700;src:url(data:font/woff;base64,@FONT@) format('woff')}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;touch-action:none;overscroll-behavior:none;background:#1b1118;color:#ffe1a3}
+body{display:grid;place-items:center;font:700 18px Folio,serif;background:radial-gradient(ellipse,#613827,#160d14 86%)}
+#game{position:absolute;display:block;outline:none;touch-action:none}#safe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style></head>
+<body><div id="safe"></div><div id="loading" role="status">正在准备决斗…</div>
+<canvas id="game" tabindex="0" aria-label="魔法布阵。数字键选择手牌，左右键换列，回车出牌，空格结束回合，B 打开试咒手册。"></canvas>
+<script>
+(() => {
+'use strict';
+const cards = @CARDS@;
+const art = @IMAGES@;
+@GAME@
+})();
+</script></body></html>

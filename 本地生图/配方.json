@@ -1,0 +1,43 @@
+{
+  "model": "DreamShaper_8_pruned.safetensors",
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "steps": 26,
+  "cfg": 7,
+  "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+  "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+  "cards": {
+    "P01": {
+      "seed": 690112,
+      "prompt": "Hermione Granger, English schoolgirl wizard with unruly bushy brown curly hair, three-quarter view, thoughtful concentrated expression glancing sideways, in a black school robe, white collar, striped red tie and crimson vest, (holding a slender glowing wooden magic wand:1.16), a huge old book lies open on the desk, sparkling golden spell swirling up, bookshelves inside a candlelit gothic library, rich warm amber and scarlet",
+      "avoid": "sexualized, cleavage, bare shoulders, exposed midriff, bare legs, revealing clothes, adult woman, makeup, seductive, witch hat, pointed hat, glasses, open mouth, earrings, two girls",
+      "layout": "P01-layout.png",
+      "denoise": 0.37,
+      "name": "赫敏·格兰杰"
+    },
+    "S12": {
+      "seed": 320881,
+      "layout": "S12-layout.png",
+      "denoise": 0.45,
+      "prompt": "(one ethereal white stag patronus with enormous branching antlers:1.24), majestic deer leaping towards the left above a lake, side view, luminous translucent body made of blue mist, glowing white fur, trailing moonlight and blue fireflies, dark twisted trees in a midnight blue forest, powerful diagonal action, deep indigo",
+      "avoid": "human, man, person, herd, two heads, extra legs, wolf, horse, brown, gold, red, daylight, winter, snow, reindeer",
+      "name": "呼神护卫"
+    },
+    "M01": {
+      "seed": 905346,
+      "prompt": "(a single tilted round-bellied crystal potion flask pouring a drop of liquid gold:1.18), closeup of a translucent spherical blown glass bottle with thin neck and tiny brass filigree floating diagonally in midair, magical warm golden elixir inside, small glowing bubbles, luminous liquid gold droplet, glistening reflections, spiraling golden dust, misty deep emerald alchemy classroom, apothecary shelves, still life",
+      "avoid": "people, person, hands, fruit, wine, group of bottles, perfume, label, lettering, skulls, flowers, modern glass",
+      "layout": "M01-layout.png",
+      "denoise": 0.39,
+      "name": "福灵剂"
+    },
+    "I03": {
+      "seed": 517890,
+      "layout": "I03-layout.png",
+      "denoise": 0.36,
+      "prompt": "(a single ornate time turner pendant:1.26), delicate hourglass filled with grains of glowing sand within three concentric antique brass rings on a chain, engraved intricate brass filigree, bronze clock face background, orange sparks swirling, dark gothic castle towers at purple sunset, fiery orange against deep burgundy shadows",
+      "avoid": "faces, hands, human, monster, extra hourglasses",
+      "name": "时间转换器"
+    }
+  }
+}

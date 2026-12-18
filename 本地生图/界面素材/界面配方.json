@@ -1,0 +1,207 @@
+{
+  "model": "DreamShaper_8_pruned.safetensors",
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "steps": 26,
+  "cfg": 7,
+  "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+  "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+  "cards": {
+    "castle0": {
+      "seed": 371545,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "majestic Hogwarts castle with many narrow conical spires glowing with hundreds of warm windows on a steep cliff next to a winding lake, antique British boarding school, gothic stone arches and bridge, spectacular mountain landscape and pine forest, (dramatic fiery amber sunset and deep indigo blue sky:1.15), golden clouds, magical twilight, sweeping vista, cinematic",
+      "width": 888,
+      "height": 504,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "castle1": {
+      "seed": 78123,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "majestic Hogwarts castle with many narrow conical spires glowing with hundreds of warm windows on a steep cliff next to a winding lake, antique British boarding school, gothic stone arches and bridge, spectacular mountain landscape and pine forest, (dramatic fiery amber sunset and deep indigo blue sky:1.15), golden clouds, magical twilight, sweeping vista, cinematic",
+      "width": 888,
+      "height": 504,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "castle2": {
+      "seed": 224643,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "majestic Hogwarts castle with many narrow conical spires glowing with hundreds of warm windows on a steep cliff next to a winding lake, antique British boarding school, gothic stone arches and bridge, spectacular mountain landscape and pine forest, (dramatic fiery amber sunset and deep indigo blue sky:1.15), golden clouds, magical twilight, sweeping vista, cinematic",
+      "width": 888,
+      "height": 504,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "desk": {
+      "seed": 921006,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "overhead flat lay, top down view onto mostly empty old dark brown oak planked desktop (large empty middle:1.4) in a candlelit wizards study, on the edges are antique books and quill, rolls of parchment, brown leather, dark mahogany, orange lights and shadows, warm candlelight, moody",
+      "width": 888,
+      "height": 504,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "desk2": {
+      "seed": 66601,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "overhead flat lay, top down view onto dark mahogany wooden tabletop, only near edges of image are a burning tall candle and old books, dark empty scratched walnut wood surface in center, scattered potion bottles and old quill, warm diagonal sunbeams, magical",
+      "width": 888,
+      "height": 504,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "enemy": {
+      "seed": 387324,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "Portrait medallion art, rival wizard student, young man with short swept back white blond hair, cold blue eyes, sly expression, elegant dark forest green cloak, white shirt, necktie, half profile portrait, dungeon green shadows, teal magic glow, pale mist",
+      "width": 520,
+      "height": 520,
+      "avoid": "pointed ears, elf, bare chest, beard, hat, crown, vampire, old, woman"
+    },
+    "player": {
+      "seed": 319802,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "An original school of wizardry student, red robed apprentice wizard, teenage boy with untidy auburn brown hair, friendly determined expression, wearing a red scarf with thin gold stripes over a white school shirt and black school cloak, looking upwards, handsome face, candlelight, copper warm magical light, burgundy",
+      "width": 520,
+      "height": 520,
+      "avoid": "beard, hat, crown, bare chest, bare shoulders, headband, woman, glasses"
+    },
+    "stone": {
+      "seed": 835620,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "top-down view, seamless texture of worn old dark slate flagstone floor in an ancient castle, large staggered flat rectangular slate tiles, hairline mortar, subtle mottled texture, traces of cracks, faded blue gray, soft even light, video game floor texture",
+      "width": 792,
+      "height": 576,
+      "avoid": "perspective, buildings, horizon, people, letters, grass, foliage, objects, shadows"
+    },
+    "win": {
+      "seed": 61145,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "a single antique engraved golden trophy goblet with two finely wrought handles, trophy cup, sitting on antique wooden table in majestic medieval candle-lit school dining hall, golden sparks rising from the cup, dramatic strong beam of light, red flags hanging on walls, gorgeous detail on the cup, magical sparks, romantic haze",
+      "width": 648,
+      "height": 632,
+      "avoid": "people, human, figures, characters, portraits, figures, face, photograph, daylight"
+    },
+    "map": {
+      "seed": 34182,
+      "steps": 24,
+      "cfg": 7.4,
+      "prompt": "antique victorian engraved paper map of an old castle town, parchment texture, faded brown pen and ink architectural etching, town walls, streets and forest around elegant conical spires and a distant tall tower, old atlas, cream background",
+      "width": 672,
+      "height": 744,
+      "avoid": "photograph, full color, vibrant, modern, people, faces"
+    },
+    "owl": {
+      "seed": 947879,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "(snowy white owl in flight:1.28) flying directly towards viewer, owl with both broad white wings fully spread out, both wings detailed feathers, clutching a letter, amber eyes, golden rim light, deep dark midnight plain background",
+      "width": 800,
+      "height": 504,
+      "avoid": "people, human, figures, portraits, figures, face, photograph, daylight, letters, book, text,man,woman"
+    },
+    "owl2": {
+      "seed": 784590,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "(full body white snowy owl soaring in flight, broad wings spread wide:1.25), approaching the viewer diagonally, piercing golden eyes, (plain dark background:1.3), plumage and plumules are luminous in the moonlight",
+      "width": 800,
+      "height": 488,
+      "avoid": "people, human, figures, portraits, figures, face, photograph, daylight, letters, book, text,man,woman"
+    },
+    "cup": {
+      "seed": 88357,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "(a single luminous ornate antique gilded gold trophy cup:1.46) with symmetrical handles and a broad bowl, standing alone centered on dark polished wooden countertop, copper and gold filigree, glowing halo, triumphant warm magic dancing sparks, dark crimson background, still life, isolated",
+      "width": 624,
+      "height": 624,
+      "avoid": "people, human, figures, portraits, figures, face, photograph, daylight, letters, book, text,man,woman"
+    },
+    "professor": {
+      "seed": 653215,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "a stern middle aged dark haired male sorcerer wearing dark robes, thin sharp nose, medium length black oily hair in a middle parting, cold expression looking serious, dark gray green potion vapors, portrait by emerald fire",
+      "width": 520,
+      "height": 520,
+      "avoid": "beard, hat, crown, woman, teenager"
+    },
+    "stones": {
+      "seed": 586902,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "full frame of gray blue rectangle cobblestones texture, flat vertical dark aged brick wall, staggered uneven rough spalled surface of large slabs, seamless stone tiles, background texture, very subtle grime, no decoration, natural detail",
+      "width": 744,
+      "height": 544,
+      "avoid": "people, humans, flowers, text, books, windows, lighting, objects, horizon, plants, words, sky, clouds, tree"
+    },
+    "hourglass": {
+      "seed": 530112,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "(single large symmetrical antique brass hourglass:1.42), glowing orange golden crystalline sand grains inside delicate glass, two elegant golden pillars, golden dust sparks, on dark solid background, still life, centered composition, ornate hourglass timer",
+      "width": 488,
+      "height": 632,
+      "avoid": "people, human, figures, portraits, figures, face, photograph, daylight, letters, book, text,man,woman"
+    },
+    "bg": {
+      "seed": 667231,
+      "steps": 23,
+      "cfg": 7.4,
+      "prompt": "(uninterrupted surface of dark old high quality red brown wooden desk:1.3), full frame, top view, polished wooden table, wood grain, scratches, soft golden candle light from the left, still life, scattered single feathers at the edges",
+      "width": 880,
+      "height": 496,
+      "avoid": "books, objects, people, letters, cup, pen, building, perspective"
+    },
+    "birdA": {
+      "seed": 59325,
+      "steps": 23,
+      "cfg": 7.5,
+      "width": 736,
+      "height": 504,
+      "prompt": "one solitary white snowy owl in flight soaring with two spread wings gliding in the air, distant, entire owl visible, golden eyes, underside, moonlit feathers, (isolated on pitch black plain background:1.26), dynamic foreshortening, the owl looks left, highly detailed natural history bird illustration",
+      "avoid": "extra wings, multiple birds, flock, characters, humans, flowers, trees, leaves, branches, claws on branches, frame, text, cropped, stars, moon"
+    },
+    "birdB": {
+      "seed": 373229,
+      "steps": 23,
+      "cfg": 7.5,
+      "width": 736,
+      "height": 504,
+      "prompt": "one solitary white snowy owl in flight soaring with two spread wings gliding in the air, distant, entire owl visible, golden eyes, underside, moonlit feathers, (isolated on pitch black plain background:1.26), dynamic foreshortening, the owl looks left, highly detailed natural history bird illustration",
+      "avoid": "extra wings, multiple birds, flock, characters, humans, flowers, trees, leaves, branches, claws on branches, frame, text, cropped, stars, moon"
+    },
+    "birdC": {
+      "seed": 223901,
+      "steps": 23,
+      "cfg": 7.5,
+      "width": 736,
+      "height": 504,
+      "prompt": "one solitary white snowy owl in flight soaring with two spread wings gliding in the air, distant, entire owl visible, golden eyes, underside, moonlit feathers, (isolated on pitch black plain background:1.26), dynamic foreshortening, the owl looks left, highly detailed natural history bird illustration",
+      "avoid": "extra wings, multiple birds, flock, characters, humans, flowers, trees, leaves, branches, claws on branches, frame, text, cropped, stars, moon"
+    },
+    "turn0": {
+      "seed": 54211,
+      "width": 536,
+      "height": 648,
+      "steps": 23,
+      "prompt": "(single ornate antique brass framed hourglass:1.26), hourglass timer with golden sand trickling downward from top round glass bulb into lower glass bulb, brass pillars, glimmering warm orange glow, antique relic, (single hourglass isolated on a plain dark background:1.18), vintage fantasy RPG inventory item icon",
+      "avoid": "person,man,group,books, letters, clock face, numbers, glass globe, crystal ball"
+    },
+    "turn1": {
+      "seed": 768412,
+      "width": 536,
+      "height": 648,
+      "steps": 23,
+      "prompt": "(single ornate antique brass framed hourglass:1.26), hourglass timer with golden sand trickling downward from top round glass bulb into lower glass bulb, brass pillars, glimmering warm orange glow, antique relic, (single hourglass isolated on a plain dark background:1.18), vintage fantasy RPG inventory item icon",
+      "avoid": "person,man,group,books, letters, clock face, numbers, glass globe, crystal ball"
+    }
+  }
+}

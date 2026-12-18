@@ -1,0 +1,13 @@
+import {Config} from '@remotion/cli/config';
+Config.setRspack(true);
+Config.setVideoImageFormat('jpeg');
+Config.setJpegQuality(97);
+Config.setPixelFormat('yuv420p');
+Config.setColorSpace('bt709');
+Config.setCodec('h264');
+Config.setCrf(15);
+Config.setX264Preset('fast');
+Config.setAudioBitrate('256k');
+Config.setConcurrency(5);
+Config.setOverwriteOutput(true);
+Config.setDefaultPremountInSeconds(0.4);

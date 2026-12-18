@@ -1,0 +1,94 @@
+{
+  "sky": [
+    0,
+    0
+  ],
+  "title": [
+    79,
+    40
+  ],
+  "home_right": [
+    808,
+    82
+  ],
+  "shop_bg": [
+    0,
+    0
+  ],
+  "shop_left": [
+    11,
+    354
+  ],
+  "shop_right": [
+    1197,
+    194
+  ],
+  "tasks_bg": [
+    0,
+    0
+  ],
+  "tasks_left": [
+    0,
+    81
+  ],
+  "tasks_right": [
+    799,
+    188
+  ],
+  "deck_bg": [
+    0,
+    0
+  ],
+  "deck_center": [
+    27,
+    183
+  ],
+  "result_bg": [
+    0,
+    0
+  ],
+  "result_left": [
+    47,
+    26
+  ],
+  "result_right": [
+    977,
+    205
+  ],
+  "ranking_bg": [
+    0,
+    0
+  ],
+  "ranking_left": [
+    77,
+    103
+  ],
+  "ranking_right": [
+    844,
+    188
+  ],
+  "desk": [
+    0,
+    0
+  ],
+  "guide_center": [
+    41,
+    151
+  ],
+  "album_center": [
+    41,
+    184
+  ],
+  "battle_center": [
+    339,
+    8
+  ],
+  "battle_left": [
+    44,
+    164
+  ],
+  "battle_right": [
+    1519,
+    353
+  ]
+}

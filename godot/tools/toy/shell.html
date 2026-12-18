@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#160f21">
+<link rel="icon" type="image/png" href="./icon.png">
+<title>魔法布阵</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#game{position:fixed;inset:0;width:100%;height:100%;padding:0;margin:0;overflow:hidden;overscroll-behavior:none;background:#160f21;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{display:block;outline:0}#insets{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#loading{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;text-align:center;color:#ffdfa5;background:linear-gradient(#130e21a1,#100b1cd6),url('./sky.webp') center/cover; font-family:serif}#loading[hidden],button[hidden]{display:none}
+#seal{width:min(100%,72vw,86vh,410px);max-height:100%;grid-template-rows:minmax(0,1fr) auto auto;display:grid;justify-items:center;gap:clamp(8px,2vh,17px)}#title{width:75%;height:100%;min-height:0;max-height:48vh;object-fit:contain}#line{width:70%;height:5px;background:#2113239e;box-shadow:0 0 0 1px #daaf6580;border-radius:9px;overflow:hidden}#light{height:100%;background:linear-gradient(90deg,#b37742,#ffe7a6);width:1%}#message{font-size:14px;letter-spacing:2px}button{font:inherit;color:#ffedbc;background:#612326;border:1px solid #d9aa6d;border-radius:6px;padding:.5em 1.5em}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="魔法布阵" oncontextmenu="return false"></canvas>
+<div id="insets"></div>
+<div id="loading" role="status"><div id="seal"><img id="title" alt="魔法布阵" src="./title.webp"><div id="line"><div id="light"></div></div><div id="message">正在准备卡牌…</div><button hidden id="retry">重新加载</button></div></div>
+<script src="./view.js"></script>
+<script src="./inflate.js"></script>
+<script src="./index.js"></script>
+<script>
+(async function(){
+  const status = document.getElementById('message'), retry = document.getElementById('retry');
+  retry.onclick=()=>location.reload();
+  try {
+    if(typeof Engine==='undefined') throw new Error('引擎加载失败，请检查网络后重试');
+    if(Engine.getMissingFeatures({threads:false}).length) throw new Error('当前环境不支持 WebGL 2 或 WebAssembly，请更新客户端');
+    const config=__CONFIG__;
+    config.canvas=document.getElementById('game');
+    config.persistentPaths=[];
+    const engine=new Engine(config);
+    await engine.startGame({onProgress:(loaded,total)=>{
+      if(!total) return;
+      const n=Math.min(100,Math.round(100*loaded/total));
+      document.getElementById('light').style.width=n+'%';
+      status.textContent=n<100?'正在准备卡牌  '+n+'%':'正在进入决斗俱乐部…';
+    }});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('loading').hidden=true));
+  }catch(error){
+    console.error(error);status.textContent=error.message||'加载失败，请稍后重试';retry.hidden=false;
+  }
+})();
+</script>
+</body></html>

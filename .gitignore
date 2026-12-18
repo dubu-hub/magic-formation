@@ -1,0 +1,34 @@
+# 本地工具状态和可重建缓存（原始快照见 Release）
+.godot/
+/godot/Godot/
+/output/魔法布阵-Godot工程-*/Godot/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+export_credentials.cfg
+
+# 原始交付包、QA 构建物和视频单独随 Release 保存
+/*.zip
+/output/*
+!/output/魔法布阵-Godot工程-*/
+!/output/魔法布阵-Canvas2D/
+!/output/Godot预览/
+!/output/魔法布阵-Godot特效预览.jpg
+!/output/宣传片/
+/output/宣传片/*.mp4
+/output/宣传片/*.zip
+/宣传片制作/work/
+/宣传片制作/cut/public/*.mp4
+/宣传片制作/cut/public/update1217/*.mp4
+/宣传片制作/update1217/*
+!/宣传片制作/update1217/*.ps1
+!/宣传片制作/update1217/*.py
+!/宣传片制作/update1217/*.tsv
+!/宣传片制作/update1217/*.json

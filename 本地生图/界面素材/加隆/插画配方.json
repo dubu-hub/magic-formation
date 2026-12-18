@@ -1,0 +1,47 @@
+{
+  "model": "DreamShaper_8_pruned.safetensors",
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "steps": 26,
+  "cfg": 7,
+  "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+  "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+  "cards": {
+    "alley0": {
+      "prompt": "A winding cobblestone alley lined by tall quaint medieval British crooked timber frame magic shops, (glowing window displays, golden gas lanterns:1.28), brass hanging signs without words, steep rooftops, (indigo twilight sky between the leaning buildings:1.25), coppery haze at the end of the lane, Victorian London in a fairytale, sparkling stars, warm pools of light, inviting atmosphere, dark minute details, full bleed establishing shot, perspective",
+      "width": 960,
+      "height": 544,
+      "seed": 105643,
+      "steps": 25,
+      "cfg": 7.1,
+      "avoid": "modern items, cars, power lines, people, figures, faces, person, daylight, science fiction, words, lettering, type, numbers, border, "
+    },
+    "alley1": {
+      "prompt": "A winding cobblestone alley lined by tall quaint medieval British crooked timber frame magic shops, (glowing window displays, golden gas lanterns:1.28), brass hanging signs without words, steep rooftops, (indigo twilight sky between the leaning buildings:1.25), coppery haze at the end of the lane, Victorian London in a fairytale, sparkling stars, warm pools of light, inviting atmosphere, dark minute details, full bleed establishing shot, perspective",
+      "width": 960,
+      "height": 544,
+      "seed": 3041474,
+      "steps": 25,
+      "cfg": 7.1,
+      "avoid": "modern items, cars, power lines, people, figures, faces, person, daylight, science fiction, words, lettering, type, numbers, border, "
+    },
+    "counter0": {
+      "prompt": "inside an antique magic shop filled with curios, atmospheric (warm glowing amber candles and little glass bottles:1.25) lining dark mahogany shelves crowded with curios on both sides, a large arched window to an indigo evening sky in the center, (flat wide empty wooden countertop in foreground:1.2), wizards emporium interior painterly environment art, golden haze, symmetrical wide cinematic shot",
+      "width": 920,
+      "height": 520,
+      "seed": 361250,
+      "steps": 25,
+      "cfg": 7.1,
+      "avoid": "modern items, cars, power lines, people, figures, faces, person, daylight, science fiction, words, lettering, type, numbers, border, "
+    },
+    "messenger2": {
+      "prompt": "(portrait of a single snowy white owl with big intelligent amber eyes:1.24), gently perched on top of a stack of leatherbound books and sealed parchment letters, long white feathers with dark speckles, Victorian post office in the background with brass cubbyholes filled with rolls of parchment, golden magic sparks, warm orange light from a lantern, indigo evening sky through arched window just behind, a charming cozy messenger bird, centered composition, full body",
+      "width": 640,
+      "height": 784,
+      "seed": 122837,
+      "steps": 25,
+      "cfg": 7.1,
+      "avoid": "modern items, cars, power lines, people, figures, faces, person, daylight, science fiction, words, lettering, type, numbers, border, spread wings, multiple birds, two owls, cropped head, cat"
+    }
+  }
+}
