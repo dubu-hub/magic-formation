@@ -5,6 +5,7 @@ Run with Python 3.12, Pillow, numpy, skia-python, fonttools and the same fonts a
 Use --font alone after adding Chinese text to the game.
 """
 from pathlib import Path
+from copy import deepcopy
 import math
 import sys
 import wave
@@ -21,17 +22,20 @@ OUT.mkdir(parents=True, exist_ok=True)
 def font():
     # A static subset keeps the display typeface small. The game's regular Noto
     # Sans is the fallback for text not known at build time.
-    source = TTFont('C:/Windows/Fonts/NotoSerifSC-VF.ttf')
+    source = TTFont('C:/Windows/Fonts/NotoSerifSC-VF.ttf', recalcTimestamp=False)
     text = ''.join(chr(i) for i in range(32, 127)) + '×·—…「」＋－，。！？：、‹›'
     for path in [*PROJECT.glob('scripts/*.gd'), PROJECT/'data/cards.json']:
         text += path.read_text(encoding='utf-8')
     sub = subset.Subsetter()
     sub.populate(text=text)
     sub.subset(source)
-    instantiateVariableFont(source, {'wght': 785}, inplace=True)
-    for i, value in [(1, 'Formation Serif'), (2, 'Regular'), (4, 'Formation Serif'), (6, 'FormationSerif')]:
-        source['name'].setName(value, i, 3, 1, 1033)
-    source.save(OUT / 'formation.ttf')
+    # The same glyph set and metrics keep new screen names and numbers in one family.
+    for stem, name, weight in [('formation', 'Formation Serif', 785),
+                               ('formation_text', 'Formation Text', 620)]:
+        face = instantiateVariableFont(deepcopy(source), {'wght': weight}, inplace=True)
+        for i, value in [(1, name), (2, 'Regular'), (4, name), (6, name.replace(' ', ''))]:
+            face['name'].setName(value, i, 3, 1, 1033)
+        face.save(OUT / (stem + '.ttf'))
 
 
 if __name__ == '__main__' and '--font' in sys.argv:

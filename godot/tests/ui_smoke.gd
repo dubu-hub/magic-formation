@@ -2,6 +2,8 @@
 # All input goes through the viewport; no real save is loaded or written.
 extends SceneTree
 
+const Daily := preload("res://scripts/daily_challenge.gd")
+
 class PreviewGame extends "res://scripts/main.gd":
 	func _load_progress() -> Dictionary:
 		return GameEconomy.new_save(cards)
@@ -29,6 +31,12 @@ func _find(action: String, index := 0) -> Button:
 			if index == 0: return button
 			index -= 1
 	return null
+
+func _has_text(fragment: String) -> bool:
+	var scope := game.dialog if is_instance_valid(game.dialog) else game.content
+	for label in scope.find_children("*", "Label", true, false):
+		if label.is_visible_in_tree() and fragment in label.text: return true
+	return false
 
 func _move(pos: Vector2) -> void:
 	var motion := InputEventMouseMotion.new()
@@ -77,6 +85,7 @@ func _run() -> void:
 	_check(not game.sounds_on, "Sound toggle")
 	await _click("返回")
 	_check(not is_instance_valid(game.dialog), "Close dialog")
+	await _daily_and_academy()
 	await _shop()
 	await _library()
 	await _ranking()
@@ -86,6 +95,50 @@ func _run() -> void:
 	await process_frame
 	print("UI: %d/%d checks passed" % [checks - failures, checks])
 	quit(1 if failures else 0)
+
+func _daily_and_academy() -> void:
+	await _click("每日挑战")
+	_check(game.current_screen == "daily", "Open daily challenge page")
+	await _shot("11-每日挑战")
+	_check(_has_text("今日固定环境") and _has_text("对手固定流派") and _has_text("胜利额外 +80 G"), "Daily page shows fixed environment, AI style and reward")
+	await _click("开始挑战")
+	_check(is_instance_valid(game.dialog) and game.prebattle_ui.mode == "daily" and game.prebattle_ui.rolling, "Daily opens on the environment reel")
+	_check(game.prebattle_ui.environment == Daily.for_today().environment, "Daily reveal targets today's fixed environment")
+	await _shot("12-每日挑战-环境滚动")
+	game.prebattle_ui.finish_roll()
+	await process_frame
+	await _shot("13-每日挑战-环境揭晓")
+	await _click("选择学院")
+	_check(is_instance_valid(game.dialog) and _find("选择格兰芬多") != null, "Daily challenge asks for academy after the environment reveal")
+	await _shot("14-选择学院")
+	await _click("选择拉文克劳")
+	var today := Daily.for_today()
+	_check(game.current_screen == "battle" and game.battle_mode == "daily", "Daily challenge battle starts")
+	_check(game.battle.state.environment == today.environment and game.battle.state.ai_style == today.ai_style and game.battle.state.academy == "拉文克劳", "Daily battle uses fixed environment, AI style and chosen academy")
+	_check(game.save_data.academy == "拉文克劳", "Academy choice is saved locally")
+	await _shot("细节/每日挑战开局")
+	var s := game.battle.state
+	s.heroes.enemy = 1
+	s.boards.enemy = []
+	s.boards.player.append(game.battle._new_unit("P05",0,0,"player"))
+	game.refresh_battle()
+	await process_frame
+	await _click("结束回合")
+	await _settle()
+	_check(game.current_screen == "result" and int(game.result_reward.daily_bonus) == 80 and int(game.result_reward.total) == 220, "Daily win pays the extra 80 G")
+	_check(GameEconomy.daily_best(game.save_data,today.date) == 1 and bool(game.result_reward.new_best), "Daily win records today's best turn count")
+	await _shot("15-每日挑战胜利")
+	await _click("返回主菜单")
+	_check(game.current_screen == "menu", "Return to menu from daily result")
+	await _click("开始决斗")
+	_check(is_instance_valid(game.dialog) and game.prebattle_ui.rolling, "Next duel starts with the environment reel")
+	game.prebattle_ui.finish_roll()
+	await process_frame
+	await _click("选择学院")
+	_check(is_instance_valid(game.dialog) and _has_text("上次") and _find("选择拉文克劳") != null, "Next academy picker remembers last choice")
+	await _shot("16-学院记忆")
+	await _click("返回")
+	_check(not is_instance_valid(game.dialog) and game.current_screen == "menu", "Close academy picker")
 
 func _shop() -> void:
 	var data := game.save_data
@@ -128,14 +181,22 @@ func _shop() -> void:
 	await _click("每日任务")
 	await _shot("04-每日任务")
 	var before := int(data.currency)
+	var earned_before := {}
+	for badge in GameHonors.BADGES:
+		earned_before[str(badge.id)] = GameHonors.is_earned(data, str(badge.id))
 	await _click("领取")
-	_check(data.daily.claimed[1] and data.currency == before+30 and not _find("领取"), "Task claim")
+	var expected_gain := 30
+	for badge in GameHonors.BADGES:
+		var badge_id := str(badge.id)
+		if not bool(earned_before[badge_id]) and GameHonors.is_earned(data, badge_id):
+			expected_gain += int(badge.gold)
+	_check(data.daily.claimed[1] and data.currency == before + expected_gain and not _find("领取"), "Task claim and any Honor Room reward it triggers")
 	await _click("返回")
 
 func _library() -> void:
 	game.save_data.currency = 130
 	await _click("收藏与组牌")
-	_check(game._library_ids().size() == 51 and not _find("神奇动物"), "Deck shows only main cards")
+	_check(game._library_ids().size() == game.cards.filter(GameEconomy.is_collectible).size() and _find("神奇动物") != null, "Deck shows all collectible cards and the creature tab")
 	await _shot("05-收藏与组牌")
 	await _click("P01",1)
 	_check(game.save_data.deck.size() == 14, "Remove deck card")
@@ -147,7 +208,7 @@ func _library() -> void:
 	await _shot("细节/分类组牌")
 	await _click("卡牌图鉴")
 	var ids := game._library_ids()
-	_check(ids.size() == 63 and game.cards_by_id.keys().all(func(id): return id in ids), "Full album")
+	_check(ids.size() == game.cards.size() and game.cards_by_id.keys().all(func(id): return id in ids), "Full album")
 	await _shot("06-卡牌图鉴")
 	await _click("S12")
 	await _shot("细节/卡牌详情")
@@ -159,9 +220,10 @@ func _library() -> void:
 	await _click("再次试放")
 	await _click("返回图鉴")
 	_check(game.save_data==saved and game.current_screen=="album" and game.fx==null,"Preview returns without progress changes")
-	game._library_turn(15)
+	var last_page := ceili(ids.size()/4.0) - 1
+	game._library_turn(last_page)
 	await process_frame
-	_check(_find("S15") != null, "Final partial album page")
+	_check(game.library_page == last_page and ids.slice(last_page*4,last_page*4+4).all(func(id): return _find(id) != null), "Final partial album page")
 	game._library_turn(0)
 	await process_frame
 	await _click("S12")
@@ -175,10 +237,21 @@ func _library() -> void:
 				fits = label.size.x <= 458 and label.size.y <= 186 and label.text == game.cards_by_id[id].effect
 		_check(fits,"Effect overflow: "+id)
 	game._close_dialog()
+	game._show_card_detail("P13")
+	await process_frame
+	await _shot("细节/纽特详情")
+	_check(_has_text("纽特·斯卡曼德") and _has_text("每套卡组最多 1 张"), "P13 detail explains its unique deck limit")
+	game._close_dialog()
+	await process_frame
+	game._show_card_detail("I13")
+	await process_frame
+	await _shot("细节/皮箱详情")
+	_check(_has_text("神奇动物皮箱") and _has_text("场地（全局）"), "I13 detail explains its global field effect")
+	game._close_dialog()
 	await _click("下一页")
 	await _click("神奇动物")
 	var animals := game._library_ids()
-	_check(game.library_page == 0 and animals.size() == 12 and animals.all(func(id): return id.begins_with("C")), "Animal pages only")
+	_check(game.library_page == 0 and animals.size() >= 12 and animals.all(func(id): return id.begins_with("C")), "Animal pages only")
 	await _shot("细节/神奇动物图鉴")
 	await _click("C03")
 	await _shot("细节/蒲绒绒详情")
@@ -190,13 +263,17 @@ func _library() -> void:
 	await _shot("细节/凤凰详情")
 	await _click("关闭",1)
 	await _click("物品卡")
-	_check(game.library_page == 0 and game._library_ids().size() == 12, "Album filter")
+	_check(game.library_page == 0 and game._library_ids().size() == game.cards.filter(func(c): return c.type == "item").size(), "Album filter")
 	await _click("返回")
 	_check(game.current_screen == "deck", "Return to deck from album")
 	await _click("恢复推荐卡组")
 	await _click("保存卡组")
 	await _click("玩法指南")
 	await _shot("07-玩法指南")
+	await _click("学院与环境")
+	_check(is_instance_valid(game.dialog) and _has_text("四大学院被动") and _has_text("咒语连锁"), "Rules digest lists academies, environments and chain")
+	await _shot("17-规则进阶")
+	await _click("关闭")
 	await _click("卡牌图鉴")
 	await _click("返回")
 	_check(game.current_screen == "guide", "Return to guide from album")
@@ -223,7 +300,15 @@ func _battle() -> void:
 	game.save_data = GameEconomy.new_save(game.cards)
 	GameEconomy.sync_daily(game.save_data,game.cards)
 	await _click("开始决斗")
-	_check(game.current_screen == "battle", "Start battle")
+	_check(is_instance_valid(game.dialog) and game.prebattle_ui.mode == "normal" and game.prebattle_ui.rolling, "Normal duel starts with the random environment reel")
+	var rolled_environment := game.prebattle_ui.environment
+	game.prebattle_ui.finish_roll()
+	await process_frame
+	await _click("选择学院")
+	_check(is_instance_valid(game.dialog) and _find("选择格兰芬多") != null, "Academy choice opens after the environment reveal")
+	await _click("选择格兰芬多")
+	_check(game.current_screen == "battle" and game.save_data.academy == "格兰芬多", "Start battle with the selected academy")
+	_check(game.battle.state.environment == rolled_environment, "Battle uses the environment shown on the reel")
 	_check(game.battle.state.hands.player.size() == 5 and game.battle.state.hands.enemy.size() == 5, "Opening hand counts")
 	_check(game.battle.state.mana_cap.player == 10 and game.battle.state.mana.player == 2,"Opening mana")
 	await _shot("细节/决斗开局")
@@ -234,14 +319,16 @@ func _battle() -> void:
 	await process_frame
 	await _click("P05")
 	await _click("player_0_0")
-	_check(s.hands.player.size() == 1 and s.hands.player[0] in ["C01","C02","C03","C04"], "Luna gives a one-cost animal to hand")
+	_check(s.hands.player.size() == 1, "Luna gives one temporary creature to hand")
 	var token := str(s.hands.player[0])
+	var token_card: Dictionary = game.battle.get_card(token)
+	_check(token_card.isToken and not token_card.collectible and int(token_card.cost) == maxi(0, int(game.cards_by_id[token_card.baseId].cost) - 1), "Luna's token is temporary and costs 1 less")
 	await _click(token)
 	await _shot("细节/卢娜生成手牌")
 	await _click("enemy_0_0")
 	_check(s.mana.player == 2 and game.selected_hand == 0, "Animal cannot be played into enemy columns")
 	await _click("player_0_1")
-	_check(s.mana.player == 1 and game.battle.get_unit("player",0,1).get("id") == token, "Animal paid for and sent to rear")
+	_check(s.mana.player == 2 - int(token_card.cost) and game.battle.get_unit("player",0,1).get("id") == token, "Animal paid its discounted cost and was sent to rear")
 	s.hands.player = ["C03","C04","C08"]
 	s.mana.player = 5
 	game.refresh_battle()
@@ -250,7 +337,7 @@ func _battle() -> void:
 	await _click("player_0_0")
 	_check(s.mana.player == 5 and game.selected_hand == 0, "Full column rejected without spending mana")
 	await _click("player_2_1")
-	_check(game.battle.get_unit("player",2,0).get("id") == "C03", "Rear click chooses free front first")
+	_check(game.battle.get_unit("player",2,1).get("id") == "C03" and game.battle.get_unit("player",2,0).is_empty(), "Direct creature play honors the clicked rear slot")
 	await _shot("细节/动物上场")
 	s.boards.player.clear()
 	s.hands.player = ["P01","S12","M01","I03"]
@@ -297,12 +384,19 @@ func _battle() -> void:
 	s.heroes.player = 12
 	s.turn = 9
 	s.boards.enemy = []
+	s.boards.player = [game.battle._new_unit("P03",0,0,"player")]
 	game.save_data.daily.spells = 5
 	await _click("结束回合")
 	await _settle()
 	_check(game.current_screen == "result" and game.result_reward.total == 140, "First win")
 	await _shot("10-首胜结算")
 	await _click("再来一局")
+	_check(is_instance_valid(game.dialog) and game.prebattle_ui.rolling, "Replay rolls a new environment")
+	game.prebattle_ui.finish_roll()
+	await process_frame
+	await _click("选择学院")
+	_check(_find("选择格兰芬多") != null, "Replay asks for the academy again")
+	await _click("选择格兰芬多")
 	game.battle.state.heroes.player = 1
 	game.battle.state.boards.enemy.append(game.battle._new_unit("P03",2,0,"enemy"))
 	await _click("结束回合")
@@ -311,6 +405,10 @@ func _battle() -> void:
 	await _shot("细节/败北结算")
 	await _click("返回主菜单")
 	await _click("开始决斗")
+	game.prebattle_ui.finish_roll()
+	await process_frame
+	await _click("选择学院")
+	await _click("选择格兰芬多")
 	await _click("暂停决斗")
 	await _click("撤退回大厅")
 	_check(game.current_screen == "menu" and game.save_data.matches.size() == 2, "Retreat without rewards")

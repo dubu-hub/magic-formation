@@ -1,5 +1,11 @@
 extends RefCounted
 
+# McGonagall's token transformation: white flash -> cat silhouette -> landing.
+const TRANSFORM_FLASH_MS := 100
+const TRANSFORM_SHRINK_MS := 180
+const TRANSFORM_SETTLE_MS := 120
+const TRANSFORM_MS := 400
+
 # Color, motif, total milliseconds, pooled particle allowance (including hit fragments).
 const SPELLS := {
 	"S01": [Color("#D7263D"),"beam",320,20],
@@ -31,6 +37,7 @@ const BUFFS := {
 	"sleep": ["沉睡","debuff",Color("#8FA3B8")],
 	"atk_up": ["攻击提升","buff",Color("#E63946")],
 	"atk_down": ["攻击降低","debuff",Color("#8A8A8A")],
+	"atk_halved": ["攻击减半","debuff",Color("#8A8A8A")],
 	"no_attack": ["不能攻击","debuff",Color("#8A8A8A")],
 	"no_move": ["不能移动","debuff",Color("#8A8A8A")],
 	"immune_direct": ["免疫直接攻击","buff",Color("#DCEBFF")],

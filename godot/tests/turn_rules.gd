@@ -29,7 +29,7 @@ func _check(ok: bool, label: String) -> void:
 
 func _battle() -> BattleEngine:
 	var b := BattleEngine.new()
-	b.setup(cards,GameEconomy.INITIAL_DECK,643)
+	b.setup(cards,GameEconomy.INITIAL_DECK,643,{"environment":"none","ai_style":"none","academy":"none"})
 	return b
 
 func _opening() -> void:
@@ -111,7 +111,8 @@ func _overflow() -> void:
 	_check(s.hands.player==old_hand and s.decks.player.is_empty() and s.discard.player==["P10","I11","P03"],"Full opening draw still consumes deck card")
 	_check(s.heroes.player==20 and s.mana.player==8,"A full hand still recovers base mana")
 	b._on_character_enter("player",b._new_unit("P05",0,0,"player"))
-	_check(s.mana.player==8 and s.hands.player==old_hand and s.discard.player.size()==4 and s.discard.player.back().begins_with("C"),"Generated cards also obey hand cap")
+	var capped: String = str(s.discard.player.back())
+	_check(s.mana.player==8 and s.hands.player==old_hand and s.discard.player.size()==4 and (capped.begins_with("T:C") or capped.begins_with("C")),"Generated cards also obey hand cap")
 	_check(s.discard.enemy.is_empty(),"Discard piles are independent")
 
 func _draw_and_reshuffle() -> void:

@@ -17,6 +17,7 @@ var pending := 0
 var closing := false
 var winner_at := -1.0
 var effects: Array = []
+var transforms: Array = []
 var last_lane := [-800.0,-800.0,-800.0]
 var tokens: Array = []
 var ghosts: Array = []
@@ -27,7 +28,9 @@ var tips: Array = []
 var fading: Array = []
 var curse_at := -2000.0
 var curse_pos := Vector2.ZERO
+var curse_amount := 1
 var lock_at := -2000.0
+var chain_until := -1.0
 var reshuffle_until := {"player":-1.0, "enemy":-1.0}
 var exhaustion_until := -1.0
 var exhaustion_text := ""
@@ -153,6 +156,9 @@ func advance(dt: float) -> void:
 	for i in range(effects.size()-1,-1,-1):
 		var f: Dictionary = effects[i]
 		if now >= f.start+f.ms: effects.remove_at(i)
+	for i in range(transforms.size()-1,-1,-1):
+		var t: Dictionary = transforms[i]
+		if now >= float(t.start)+float(t.ms): transforms.remove_at(i)
 	while closing and pending == 0 and state.winner == "":
 		var next := engine.next_turn_action()
 		changed = true
@@ -196,6 +202,8 @@ func _animate_units() -> void:
 func _on_feedback(kind: String,u: Dictionary,amount: int,b: Dictionary) -> void:
 	if not u.has("side"): return
 	match kind:
+		"spell_chain":
+			chain_until = now + 600.0
 		"reshuffle":
 			reshuffle_until[u.side] = now+600
 		"exhaustion":
@@ -221,8 +229,17 @@ func _on_feedback(kind: String,u: Dictionary,amount: int,b: Dictionary) -> void:
 					link.node.show_behind_parent = true
 					ghosts.append({"node":link.node,"until":now+240})
 					break
+		"transform":
+			transforms.append({
+				"unit":u, "side":str(u.side), "col":int(u.col), "row":int(u.row),
+				"start":now, "ms":float(b.get("duration", Specs.TRANSFORM_MS)),
+				"original_id":str(b.get("original_id", ""))
+			})
+			u.hit_at = now
+			_burst(center(u),Color("#fff3c2"),10,260,"transform",{})
 		_:
 			if not Specs.NUMBERS.has(kind): return
+			if kind == "curse": curse_amount = amount
 			_number(u,kind,amount)
 			if kind in ["damage","loss","burn","curse"]:
 				u.hit_at = now
@@ -414,17 +431,84 @@ func _paint_badges() -> void:
 		badge(item.p-Vector2(0,6*S*(1-alpha)),item.b,S,alpha,0)
 		icons_drawn += 1
 
+func _paint_cat_outline(p: Vector2, r: float, c: Color, strength: float) -> void:
+	# A small traditional tabby-head silhouette used during the shrink and landing.
+	var head := p + Vector2(0, r * .18)
+	var fill := Color(c.r, c.g, c.b, .20 * strength)
+	for side in [-1, 1]:
+		draw_colored_polygon(PackedVector2Array([
+			head + Vector2(side * r * .68, -r * .26),
+			head + Vector2(side * r * .70, -r * 1.06),
+			head + Vector2(side * r * .22, -r * .68)
+		]), fill)
+	draw_circle(head, r * .70, fill)
+	var width := maxf(2.2, r * .072)
+	var line := Color(c, c.a * strength)
+	draw_arc(head, r * .70, 0, TAU, 36, line, width, true)
+	for side in [-1, 1]:
+		draw_polyline(PackedVector2Array([
+			head + Vector2(side * r * .67, -r * .23),
+			head + Vector2(side * r * .70, -r * 1.06),
+			head + Vector2(side * r * .22, -r * .68)
+		]), line, width, true)
+		var eye := head + Vector2(side * r * .27, -r * .07)
+		draw_arc(eye, r * .12, PI * .08, PI * .92, 10, line, width * .7, true)
+		segment(eye + Vector2(-r * .05, 0), eye + Vector2(r * .05, 0), line, width * .65)
+		for whisker in [-1, 1]:
+			segment(head + Vector2(side * r * .36, r * .24),
+				head + Vector2(side * r * 1.02, r * (.16 + whisker * .18)),
+				Color(line, line.a * .80), maxf(1.4, width * .48))
+	draw_colored_polygon(PackedVector2Array([
+		head + Vector2(-r * .085, r * .17), head + Vector2(r * .085, r * .17), head + Vector2(0, r * .27)
+	]), line)
+	segment(head + Vector2(0, r * .28), head + Vector2(0, r * .40), line, width * .62)
+	for side in [-1, 1]:
+		draw_arc(head + Vector2(side * r * .17, r * .29), r * .25, .15, PI - .15, 10, line, width * .58, true)
+
+func _paint_transforms() -> void:
+	var flash_ms := float(Specs.TRANSFORM_FLASH_MS)
+	var shrink_ms := float(Specs.TRANSFORM_SHRINK_MS)
+	var landed_ms := flash_ms + shrink_ms
+	for t in transforms:
+		var total := float(t.ms)
+		var age := now - float(t.start)
+		if age < 0 or age >= total: continue
+		var p := cell(str(t.side), int(t.col), int(t.row))
+		if age < flash_ms:
+			var k := age / flash_ms
+			halo(p, Color("#fff6d8"), 66 + 18 * rise(k))
+			draw_circle(p, 57, Color(WHITE, .62 * (1 - k * .72)))
+			ring(p, 36 + 35 * k, Color(WHITE, .94 * (1 - k * .48)), 5)
+			for i in 8:
+				var tip := p + Vector2.RIGHT.rotated(i * TAU / 8 + k * .35) * (64 + 28 * k)
+				ray(p, tip, Color(WHITE, .40 * (1 - k)), 4)
+		elif age < landed_ms:
+			var k := (age - flash_ms) / shrink_ms
+			var r := lerpf(68, 34, rise(k))
+			_paint_cat_outline(p, r, Color("#FFE7A6"), 1.0)
+			ring(p, r + 13 + 18 * k, Color("#FFF5D6", .42 * (1 - k)), 2)
+		else:
+			var k := clampf((age - landed_ms) / maxf(1, total - landed_ms), 0, 1)
+			var r := lerpf(34, 47, rise(k))
+			_paint_cat_outline(p, r, Color("#FFF0BD"), 1.0 - k * .58)
+			draw_set_transform(p + Vector2(0, 43), 0, Vector2(1, .28))
+			draw_arc(Vector2.ZERO, r + 18 + 25 * k, 0, TAU, 36, Color("#FFF1C2", .66 * (1 - k)), 3, true)
+			draw_arc(Vector2.ZERO, r + 7 + 34 * k, 0, TAU, 36, Color(WHITE, .38 * (1 - k)), 2, true)
+			draw_set_transform(Vector2.ZERO)
+
 func _draw() -> void:
 	for fx in effects:
 		if fx.visible: paint_spell(fx,now)
 	_paint_particles()
+	_paint_transforms()
 	var age := now-curse_at
 	if age < 200:
 		for i in 5: draw_rect(Rect2(6+i*12,6+i*12,1908-i*24,1068-i*24),Color("#7B2CBF",.12*(1-i*.2)*sin(PI*age/200)),false,12)
 	_paint_numbers()
 	_paint_tips()
-	if age < 800: pill(curse_pos+Vector2(0,-132 if curse_pos.y > 300 else -122),"黑魔法反噬：巫师 -1 HP",Color("#4B2066"))
+	if age < 800: pill(curse_pos+Vector2(0,-132 if curse_pos.y > 300 else -122),"黑魔法反噬：巫师 -%d HP" % curse_amount,Color("#4B2066"))
 	_paint_badges()
+	if now < chain_until: gold_pill(Vector2(960,512),"咒语连锁！",30)
 	if now-lock_at < 600: pill(Vector2(960,760),"本回合不能再出牌",Color("#552047"),23)
 	if now < exhaustion_until: pill(Vector2(960,436),exhaustion_text,Color("#69587B"),21)
 	var shelf_x := 1711.0 + (right_area.position.x if is_instance_valid(right_area) else 0.0)

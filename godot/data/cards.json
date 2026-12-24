@@ -11,7 +11,13 @@
     "rarity": "common",
     "attack": 2,
     "health": 5,
-    "art": "res://assets/cards/P01.webp"
+    "art": "res://assets/cards/P01.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P02",
@@ -25,7 +31,13 @@
     "rarity": "common",
     "attack": 1,
     "health": 4,
-    "art": "res://assets/cards/P02.webp"
+    "art": "res://assets/cards/P02.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P03",
@@ -39,7 +51,13 @@
     "rarity": "common",
     "attack": 2,
     "health": 6,
-    "art": "res://assets/cards/P03.webp"
+    "art": "res://assets/cards/P03.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P04",
@@ -53,7 +71,13 @@
     "rarity": "common",
     "attack": 1,
     "health": 4,
-    "art": "res://assets/cards/P04.webp"
+    "art": "res://assets/cards/P04.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P05",
@@ -62,12 +86,18 @@
     "type": "character",
     "cost": 3,
     "target": "ally_column",
-    "effect": "出场时，随机将一张 1 费神奇动物衍生物加入手牌。",
+    "effect": "出场时，随机将一张 1~2 费神奇动物临时衍生物加入手牌，其费用 -1（最低 0）。",
     "legend": false,
     "rarity": "common",
     "attack": 2,
     "health": 5,
-    "art": "res://assets/cards/P05.webp"
+    "art": "res://assets/cards/P05.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P06",
@@ -81,7 +111,13 @@
     "rarity": "common",
     "attack": 2,
     "health": 6,
-    "art": "res://assets/cards/P06.webp"
+    "art": "res://assets/cards/P06.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P07",
@@ -90,12 +126,18 @@
     "type": "character",
     "cost": 4,
     "target": "ally_column",
-    "effect": "出场时将同列敌方前排最左侧单位变形为“猫”，本回合不能攻击。",
+    "effect": "出场时，将同列敌方前排最左单位永久变形为猫：猫的生命为原单位剩余HP（最多4），攻击0且不能攻击。原单位与装备进入弃牌堆，不算死亡，不触发死亡效果。",
     "legend": false,
     "rarity": "common",
     "attack": 2,
     "health": 6,
-    "art": "res://assets/cards/P07.webp"
+    "art": "res://assets/cards/P07.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P08",
@@ -104,12 +146,18 @@
     "type": "character",
     "cost": 4,
     "target": "ally_column",
-    "effect": "同列友方神奇动物获得 +2 HP。",
+    "effect": "出场时召唤一只 1 费神奇动物临时衍生物到同列后排空格（若空）；同列友方神奇动物 +2 HP。",
     "legend": false,
     "rarity": "common",
     "attack": 2,
     "health": 6,
-    "art": "res://assets/cards/P08.webp"
+    "art": "res://assets/cards/P08.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P09",
@@ -123,7 +171,13 @@
     "rarity": "common",
     "attack": 2,
     "health": 5,
-    "art": "res://assets/cards/P09.webp"
+    "art": "res://assets/cards/P09.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P10",
@@ -137,7 +191,13 @@
     "rarity": "common",
     "attack": 2,
     "health": 5,
-    "art": "res://assets/cards/P10.webp"
+    "art": "res://assets/cards/P10.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P11",
@@ -151,7 +211,13 @@
     "rarity": "legendary",
     "attack": 3,
     "health": 7,
-    "art": "res://assets/cards/P11.webp"
+    "art": "res://assets/cards/P11.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "P12",
@@ -165,7 +231,35 @@
     "rarity": "common",
     "attack": 1,
     "health": 4,
-    "art": "res://assets/cards/P12.webp"
+    "art": "res://assets/cards/P12.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
+  },
+  {
+    "id": "P13",
+    "name": "纽特·斯卡曼德",
+    "category": "伙伴卡",
+    "type": "character",
+    "cost": 5,
+    "target": "ally_column",
+    "effect": "出场时召唤两只 2 费神奇动物临时衍生物到相邻列前排空格；前排已满则到后排。",
+    "legend": true,
+    "rarity": "legendary",
+    "attack": 2,
+    "health": 6,
+    "deckLimit": 1,
+    "art": "res://assets/cards/P13.webp",
+    "artPrompt": "纽特·斯卡曼德身穿旧大衣，手提破旧皮箱，嗅嗅从箱盖下探头，护树罗锅站在脚边，禁林与远方的霍格沃茨，复古绘本插画。",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S01",
@@ -179,7 +273,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S01.webp"
+    "art": "res://assets/cards/S01.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S02",
@@ -193,7 +293,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S02.webp"
+    "art": "res://assets/cards/S02.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S03",
@@ -207,7 +313,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S03.webp"
+    "art": "res://assets/cards/S03.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S04",
@@ -221,7 +333,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S04.webp"
+    "art": "res://assets/cards/S04.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S05",
@@ -235,7 +353,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S05.webp"
+    "art": "res://assets/cards/S05.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S06",
@@ -249,7 +373,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S06.webp"
+    "art": "res://assets/cards/S06.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S07",
@@ -263,7 +393,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S07.webp"
+    "art": "res://assets/cards/S07.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S08",
@@ -277,7 +413,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S08.webp"
+    "art": "res://assets/cards/S08.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S09",
@@ -291,7 +433,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S09.webp"
+    "art": "res://assets/cards/S09.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S10",
@@ -305,7 +453,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S10.webp"
+    "art": "res://assets/cards/S10.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S11",
@@ -319,7 +473,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S11.webp"
+    "art": "res://assets/cards/S11.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S12",
@@ -333,7 +493,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S12.webp"
+    "art": "res://assets/cards/S12.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S13",
@@ -347,7 +513,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S13.webp"
+    "art": "res://assets/cards/S13.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S14",
@@ -361,7 +533,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S14.webp"
+    "art": "res://assets/cards/S14.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": true,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "S15",
@@ -375,7 +553,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/S15.webp"
+    "art": "res://assets/cards/S15.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M01",
@@ -389,7 +573,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M01.webp"
+    "art": "res://assets/cards/M01.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M02",
@@ -403,7 +593,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M02.webp"
+    "art": "res://assets/cards/M02.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M03",
@@ -417,7 +613,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M03.webp"
+    "art": "res://assets/cards/M03.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M04",
@@ -426,12 +628,18 @@
     "type": "potion",
     "cost": 3,
     "target": "enemy_column",
-    "effect": "同列敌方单位本回合攻击力减半；对“狼人/野兽”类单位效果翻倍。",
+    "effect": "同列敌方单位本回合攻击力减半（向下取整，最低0）。若目标为野兽或狼人，改为本回合不能攻击。对巫师无效，持续到本回合结束。",
     "legend": false,
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M04.webp"
+    "art": "res://assets/cards/M04.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M05",
@@ -445,7 +653,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M05.webp"
+    "art": "res://assets/cards/M05.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M06",
@@ -459,7 +673,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M06.webp"
+    "art": "res://assets/cards/M06.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M07",
@@ -468,12 +688,18 @@
     "type": "potion",
     "cost": 3,
     "target": "ally_column",
-    "effect": "将一个 HP 为 0 的友方角色卡以 2 HP 复活到同列空格。",
+    "effect": "将弃牌堆中一张角色卡或神奇动物以 2 HP 复活到我方一列。",
     "legend": false,
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M07.webp"
+    "art": "res://assets/cards/M07.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M08",
@@ -487,7 +713,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M08.webp"
+    "art": "res://assets/cards/M08.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M09",
@@ -501,7 +733,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M09.webp"
+    "art": "res://assets/cards/M09.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M10",
@@ -515,7 +753,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M10.webp"
+    "art": "res://assets/cards/M10.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M11",
@@ -529,7 +773,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M11.webp"
+    "art": "res://assets/cards/M11.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "M12",
@@ -543,7 +793,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/M12.webp"
+    "art": "res://assets/cards/M12.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": true,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I01",
@@ -557,7 +813,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I01.webp"
+    "art": "res://assets/cards/I01.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I02",
@@ -571,7 +833,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I02.webp"
+    "art": "res://assets/cards/I02.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I03",
@@ -585,7 +853,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I03.webp"
+    "art": "res://assets/cards/I03.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I04",
@@ -599,7 +873,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I04.webp"
+    "art": "res://assets/cards/I04.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I05",
@@ -613,7 +893,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I05.webp"
+    "art": "res://assets/cards/I05.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I06",
@@ -627,7 +913,13 @@
     "rarity": "legendary",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I06.webp"
+    "art": "res://assets/cards/I06.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I07",
@@ -641,7 +933,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I07.webp"
+    "art": "res://assets/cards/I07.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I08",
@@ -655,7 +953,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I08.webp"
+    "art": "res://assets/cards/I08.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I09",
@@ -669,7 +973,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I09.webp"
+    "art": "res://assets/cards/I09.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I10",
@@ -683,7 +993,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I10.webp"
+    "art": "res://assets/cards/I10.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I11",
@@ -697,7 +1013,13 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I11.webp"
+    "art": "res://assets/cards/I11.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "I12",
@@ -711,243 +1033,314 @@
     "rarity": "common",
     "attack": 0,
     "health": 0,
-    "art": "res://assets/cards/I12.webp"
+    "art": "res://assets/cards/I12.webp",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
+  },
+  {
+    "id": "I13",
+    "name": "神奇动物皮箱",
+    "category": "物品卡",
+    "type": "item",
+    "cost": 2,
+    "target": "global",
+    "effect": "场地（全局）：每回合开始时随机将一张 1 费神奇动物临时衍生物加入手牌；手牌已满则进入弃牌堆（每回合限 1 次）。",
+    "legend": false,
+    "rarity": "common",
+    "attack": 0,
+    "health": 0,
+    "art": "res://assets/cards/I13.webp",
+    "artPrompt": "石板上半开的旧皮箱，暖金色魔法光芒从箱内溢出，嗅嗅扒着箱沿，护树罗锅的小手搭在边缘，蒲绒绒卧在一旁，复古绘本静物插画。",
+    "collectible": true,
+    "isToken": false,
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C01",
     "name": "嗅嗅",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 1,
     "target": "ally_column",
     "effect": "无特殊效果。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 1,
     "health": 1,
     "art": "res://assets/cards/C01.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只黑色毛茸茸的小家伙从金币堆里探出头，长鼻子微微抽动，爪子里抱着一枚加隆；背景是古灵阁金库的暖黄灯光。复古绘本插画，羊皮纸底色，线条圆润可爱。",
     "price": 0,
     "dust": 0,
-    "source": "1费池，卢娜可生成"
+    "source": "1费池，卢娜可生成",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C02",
     "name": "护树罗锅",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 1,
     "target": "ally_column",
     "effect": "出场时若同列有友方角色，获得 +1 HP。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 1,
     "health": 1,
     "art": "res://assets/cards/C02.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只细小的树皮色小生物攀在树枝上，手指像细枝，警惕地探出头；背景是禁林边缘的绿色枝叶和柔和晨光。复古绘本风，灰绿与棕色调，细线勾勒。",
     "price": 0,
     "dust": 0,
-    "source": "1费池，卢娜可生成"
+    "source": "1费池，卢娜可生成",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C03",
     "name": "蒲绒绒",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 1,
     "target": "ally_column",
     "effect": "嘲讽：同列敌方普通攻击必须优先攻击它。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 0,
     "health": 2,
     "art": "res://assets/cards/C03.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一团奶油色的毛球安静地趴在旧书旁，只有一只小舌头偶尔伸出；背景是宿舍窗台，暖色阳光。柔软绘本质感，米白与浅棕，安静可爱。",
     "price": 0,
     "dust": 0,
-    "source": "1费池，卢娜可生成"
+    "source": "1费池，卢娜可生成",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C04",
     "name": "猫头鹰",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 1,
     "target": "ally_column",
     "effect": "无特殊效果。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 1,
     "health": 1,
     "art": "res://assets/cards/C04.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只灰白色猫头鹰站在信封堆上，圆眼直视前方，翅膀微微收拢；背景是霍格沃茨塔楼的夜色与暖窗光。复古绘本插画，灰蓝与暖黄对比。",
     "price": 0,
     "dust": 0,
-    "source": "1费池，卢娜可生成"
+    "source": "1费池，卢娜可生成",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C05",
     "name": "猫狸子",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 2,
     "target": "ally_column",
     "effect": "无特殊效果。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 2,
     "health": 2,
     "art": "res://assets/cards/C05.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只带狮子尾的猫科生物蹲在石阶上，耳朵警觉竖起，眼神聪明；背景是斜角巷的旧砖墙和木门。英伦绘本风，暖棕与灰蓝，线条干净。",
     "price": 0,
     "dust": 0,
-    "source": "2费池"
+    "source": "2费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C06",
     "name": "月痴兽",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 2,
     "target": "ally_column",
     "effect": "回合结束时若本回合未受伤，获得 +1 HP。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 1,
     "health": 3,
     "art": "res://assets/cards/C06.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只圆眼细腿的小生物在月光下的草地上踮脚转圈，周围有淡淡的银色光尘；背景是深夜山谷。柔和月光，淡蓝与银白，梦幻绘本风。",
     "price": 0,
     "dust": 0,
-    "source": "2费池"
+    "source": "2费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C07",
     "name": "雪鸮",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 2,
     "target": "ally_column",
     "effect": "攻击时无视嘲讽。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 2,
     "health": 1,
     "art": "res://assets/cards/C07.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只雪白猫头鹰展开双翼掠过夜色，羽毛边缘被月光照亮；背景是城堡塔楼剪影。冷白与深蓝，安静而敏捷的绘本构图。",
     "price": 0,
     "dust": 0,
-    "source": "2费池"
+    "source": "2费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": false,
+    "isWerewolf": false
   },
   {
     "id": "C08",
     "name": "雷鸟",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 3,
     "target": "ally_column",
     "effect": "攻击时对相邻列各造成 1 点溅射。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 3,
     "health": 2,
     "art": "res://assets/cards/C08.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只巨大的雷鸟在风暴云中展开双翼，羽毛间有细碎电光，雨线斜落；背景是荒野山脊。高对比蓝白与暗灰，动感强烈的绘本插画。",
     "price": 0,
     "dust": 0,
-    "source": "3费池"
+    "source": "3费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C09",
     "name": "夜骐",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 3,
     "target": "ally_column",
     "effect": "同列敌方前排为空时，攻击巫师伤害 +1。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 2,
     "health": 3,
     "art": "res://assets/cards/C09.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一匹骨翼黑马站在雾中，轮廓苍白，双眼无瞳，翅膀半张；背景是禁林深处的灰色雾气。近乎单色的灰黑与冷白，安静而神秘的绘本风。",
     "price": 0,
     "dust": 0,
-    "source": "3费池"
+    "source": "3费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C10",
     "name": "鹰头马身有翼兽",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 3,
     "target": "ally_column",
     "effect": "出场时若同列有友方角色，获得 +1 HP。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 3,
     "health": 3,
     "art": "res://assets/cards/C10.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只鹰头马身有翼兽前肢微屈，做出鞠躬姿势，羽毛在阳光下泛着灰金；背景是禁林空地和石墙。暖灰与金色，庄重而温和的绘本插画。",
     "price": 0,
     "dust": 0,
-    "source": "3费池"
+    "source": "3费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C11",
     "name": "三头犬",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 4,
     "target": "ally_column",
     "effect": "嘲讽：同列敌方普通攻击必须优先攻击它。",
     "legend": false,
-    "rarity": "token",
+    "rarity": "common",
     "attack": 3,
     "health": 4,
     "art": "res://assets/cards/C11.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只巨大的三头犬趴在石板上，三个头分别望向不同方向，项圈上的铁环垂落；背景是昏暗走廊与火把。深棕与暗橙，压迫感强的绘本构图。",
     "price": 0,
     "dust": 0,
-    "source": "4费池"
+    "source": "4费池",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
   },
   {
     "id": "C12",
     "name": "凤凰",
-    "category": "神奇动物衍生物",
+    "category": "神奇动物",
     "type": "creature",
     "cost": 4,
     "target": "ally_column",
@@ -957,12 +1350,62 @@
     "attack": 3,
     "health": 3,
     "art": "res://assets/cards/C12.webp",
-    "isToken": true,
+    "isToken": false,
     "isMagicalCreature": true,
-    "collectible": false,
+    "collectible": true,
     "artPrompt": "一只火红色凤凰从灰烬中展开双翼，尾羽拖着金色火星，周围光线温暖；背景是校长办公室的圆形窗。高饱和红金与深棕，史诗感绘本插画。",
     "price": 0,
     "dust": 0,
-    "source": "4费池，稀有衍生物"
+    "source": "4费池，稀有衍生物",
+    "isControl": false,
+    "isDamage": false,
+    "isBeast": true,
+    "isWerewolf": false
+  },
+  {
+    "id": "C13",
+    "name": "狼人",
+    "category": "神奇动物",
+    "type": "creature",
+    "cost": 3,
+    "target": "ally_column",
+    "effect": "满月环境下攻击 +2；非满月无额外效果。",
+    "legend": false,
+    "rarity": "common",
+    "attack": 3,
+    "health": 3,
+    "art": "res://assets/cards/C13.webp",
+    "isToken": false,
+    "isMagicalCreature": true,
+    "isBeast": true,
+    "isWerewolf": true,
+    "collectible": true,
+    "artPrompt": "满月下的禁林空地，一名高大强壮的狼人站在月影里，灰褐色长毛、尖耳与利爪，仰头长嚎，冷蓝月光勾出轮廓。复古英伦绘本插画，羊皮纸底色，暗色森林与浓重阴影。",
+    "price": 60,
+    "dust": 15,
+    "source": "可收藏神奇动物，满月强化"
+  },
+  {
+    "id": "C14",
+    "name": "猫",
+    "category": "临时衍生物",
+    "type": "creature",
+    "cost": 0,
+    "target": "ally_column",
+    "effect": "不能攻击，无特殊效果。",
+    "legend": false,
+    "rarity": "token",
+    "attack": 0,
+    "health": 1,
+    "art": "res://assets/cards/C14.webp",
+    "isToken": true,
+    "isMagicalCreature": false,
+    "isBeast": false,
+    "isWerewolf": false,
+    "collectible": false,
+    "artPrompt": "一只圆润的虎斑猫端坐在霍格沃茨的石窗台上，橙棕色皮毛上布满深色虎斑纹，绿色圆眼看向前方，尾巴卷在爪边，暖金色午后阳光。复古英伦绘本风，线条柔和，背景简洁。",
+    "price": 0,
+    "dust": 0,
+    "source": "米勒娃·麦格变形生成"
   }
 ]

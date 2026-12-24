@@ -1,6 +1,7 @@
 extends RefCounted
 class_name GameEconomy
 
+const Rules := preload("res://scripts/game_rules.gd")
 const STARTING_GALLEONS := 200
 const INITIAL_DECK := ["P01", "P01", "P02", "P03", "P04", "P05", "S01", "S01", "S04", "S06", "M01", "M01", "M05", "I02", "I02"]
 const LEGENDARY_IDS := ["P11", "I06"]
@@ -9,7 +10,7 @@ const DUST_PRICES := {1: 5, 2: 10, 3: 15, 4: 25, 5: 40}
 const TASKS := ["完成 1 场决斗", "累计打出 5 张卡牌", "完成 2 场决斗"]
 
 static func is_token(card: Dictionary) -> bool:
-	return bool(card.get("isToken", false)) or str(card.get("type", "")) == "creature"
+	return bool(card.get("isToken", false))
 
 static func is_collectible(card: Dictionary) -> bool:
 	if card.is_empty() or is_token(card): return false
@@ -18,6 +19,14 @@ static func is_collectible(card: Dictionary) -> bool:
 static func local_date() -> String:
 	var d := Time.get_date_dict_from_system()
 	return "%04d-%02d-%02d" % [d.year, d.month, d.day]
+
+static func base_card_id(id: String) -> String:
+	if id.begins_with("T:"):
+		return id.get_slice(":", 1)
+	return id
+
+static func art_path(id: String) -> String:
+	return "res://assets/cards/%s.webp" % base_card_id(id)
 
 static func card_map(cards: Array) -> Dictionary:
 	var result := {}
@@ -55,7 +64,12 @@ static func new_save(cards: Array) -> Dictionary:
 		"daily": {"duels": 0, "spells": 0, "claimed": [false, false, false]},
 		"first_win_date": "",
 		"stats": {"wins": 0, "losses": 0},
-		"matches": []
+		"matches": [],
+		"trials": GameTrials.new_state(),
+		"honors": GameHonors.new_state(),
+		"academy": "",
+		"daily_best": {},
+		"daily_best_turns": 0
 	}
 
 static func normalize_save(raw: Variant, cards: Array) -> Dictionary:
@@ -71,10 +85,23 @@ static func normalize_save(raw: Variant, cards: Array) -> Dictionary:
 		s["stats"] = {"wins": 0, "losses": 0}
 	if typeof(s.get("matches", null)) != TYPE_ARRAY:
 		s["matches"] = []
+	if not str(s.get("academy", "")) in Rules.ACADEMIES:
+		s["academy"] = ""
+	if typeof(s.get("daily_best", null)) != TYPE_DICTIONARY:
+		s["daily_best"] = {}
+	else:
+		var cleaned_best := {}
+		for key in s.daily_best:
+			var turns := int(s.daily_best[key])
+			if turns > 0: cleaned_best[str(key)] = turns
+		s["daily_best"] = cleaned_best
+	s["daily_best_turns"] = max(0, int(s.get("daily_best_turns", 0)))
 	var known := card_map(cards)
 	for key in s.collection.keys():
 		if not is_collectible(known.get(key, {})): s.collection.erase(key)
 	s.deck = s.deck.filter(func(id): return is_collectible(known.get(id, {})))
+	GameTrials.ensure_state(s)
+	GameHonors.ensure_state(s)
 	sync_daily(s, cards)
 	return s
 
@@ -130,7 +157,7 @@ static func add_card(save: Dictionary, id: String, cards_by_id: Dictionary) -> D
 		save["collection"] = collection
 		return {"added": true, "dust": 0, "count": count + 1}
 	var dust := dust_value(cards_by_id[id])
-	save["currency"] = int(save.get("currency", 0)) + dust
+	GameHonors.add_currency(save, dust)
 	return {"added": false, "dust": dust, "count": count}
 
 static func buy_shop_card(save: Dictionary, index: int, cards_by_id: Dictionary) -> Dictionary:
@@ -142,13 +169,14 @@ static func buy_shop_card(save: Dictionary, index: int, cards_by_id: Dictionary)
 	if not cards_by_id.has(id):
 		return {"ok": false, "message": "商品数据无效。"}
 	if not is_collectible(cards_by_id[id]):
-		return {"ok": false, "message": "神奇动物衍生物不可购买。"}
+		return {"ok": false, "message": "这张卡牌不可购买。"}
 	var cost := price(cards_by_id[id])
 	if int(save.currency) < cost:
 		return {"ok": false, "message": "加隆不足，还差 %d G。" % (cost - int(save.currency))}
 	save["currency"] = int(save.currency) - cost
 	save["shop_bought"][index] = true
 	var gain := add_card(save, id, cards_by_id)
+	GameHonors.record_shop_purchase(save)
 	return {"ok": true, "id": id, "price": cost, "gain": gain}
 
 static func open_pack(save: Dictionary, premium: bool, cards: Array, cards_by_id: Dictionary, rng: RandomNumberGenerator = null) -> Dictionary:
@@ -171,12 +199,13 @@ static func open_pack(save: Dictionary, premium: bool, cards: Array, cards_by_id
 	var outcomes: Array = []
 	for id in rolled:
 		outcomes.append({"id": id, "gain": add_card(save, id, cards_by_id)})
+	GameHonors.record_pack_opened(save)
 	return {"ok": true, "premium": premium, "cards": outcomes}
 
 static func record_spell(save: Dictionary) -> void:
 	save["daily"]["spells"] = int(save.daily.get("spells", 0)) + 1
 
-static func record_match(save: Dictionary, won: bool) -> Dictionary:
+static func record_match(save: Dictionary, won: bool, daily: bool = false, turns: int = 0) -> Dictionary:
 	save["daily"]["duels"] = int(save.daily.get("duels", 0)) + 1
 	var reward := 60 if won else 20
 	var first_bonus := 0
@@ -184,7 +213,19 @@ static func record_match(save: Dictionary, won: bool) -> Dictionary:
 	if won and str(save.get("first_win_date", "")) != today:
 		first_bonus = 80
 		save["first_win_date"] = today
-	save["currency"] = int(save.get("currency", 0)) + reward + first_bonus
+	var daily_bonus := 80 if daily and won else 0
+	var best_turns := daily_best(save, today)
+	var new_best := false
+	if daily and won and turns > 0:
+		if best_turns == 0 or turns < best_turns:
+			save["daily_best"][today] = turns
+			best_turns = turns
+			new_best = true
+		var all_time := int(save.get("daily_best_turns", 0))
+		if all_time == 0 or turns < all_time:
+			save["daily_best_turns"] = turns
+	var total := reward + first_bonus + daily_bonus
+	GameHonors.add_currency(save, total)
 	var stats: Dictionary = save.get("stats", {})
 	if won:
 		stats["wins"] = int(stats.get("wins", 0)) + 1
@@ -192,11 +233,24 @@ static func record_match(save: Dictionary, won: bool) -> Dictionary:
 		stats["losses"] = int(stats.get("losses", 0)) + 1
 	save["stats"] = stats
 	var history: Array = save.get("matches", [])
-	history.push_front({"date": today, "won": won, "reward": reward + first_bonus})
+	history.push_front({
+		"date": today, "won": won, "reward": total,
+		"daily": daily, "daily_bonus": daily_bonus
+	})
 	if history.size() > 50:
 		history.resize(50)
 	save["matches"] = history
-	return {"base": reward, "first_win": first_bonus, "total": reward + first_bonus}
+	return {
+		"base": reward, "first_win": first_bonus, "daily_bonus": daily_bonus,
+		"total": total, "best_turns": best_turns, "new_best": new_best
+	}
+
+static func daily_best(save: Dictionary, date: String = "") -> int:
+	if date.is_empty(): date = local_date()
+	return int(save.get("daily_best", {}).get(date, 0))
+
+static func daily_best_all_time(save: Dictionary) -> int:
+	return int(save.get("daily_best_turns", 0))
 
 static func task_progress(save: Dictionary, index: int) -> Dictionary:
 	var duels := int(save.daily.get("duels", 0))
@@ -216,6 +270,5 @@ static func claim_task(save: Dictionary, index: int) -> Dictionary:
 	if bool(save.daily.claimed[index]) or not task_complete(save, index):
 		return {"ok": false}
 	save.daily.claimed[index] = true
-	save["currency"] = int(save.currency) + 30
+	GameHonors.add_currency(save, 30)
 	return {"ok": true, "reward": 30}
-

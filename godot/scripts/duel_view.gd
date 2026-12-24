@@ -4,6 +4,12 @@ extends Node
 const UI := preload("res://scripts/folio_ui.gd")
 const COLS := [590,960,1330]
 const TOKEN_ART := {"守护神":"S12", "把戏坊烟花":"I09"}
+const ENV_SHORT := {
+	"禁林":"神奇动物 HP +1",
+	"满月":"夜骐对巫师 +1 · 狼人攻击 +2 · 狼毒药剂 -1",
+	"决斗俱乐部":"首张伤害咒语 +1",
+	"魔药课教室":"首张魔药费用 -1"
+}
 var game
 var ui: UI
 var root: Control
@@ -26,6 +32,14 @@ func draw(main: UI) -> void:
 		return
 	ui._icon(ui.left_area,"pause","暂停决斗",109,101,game._pause_battle)
 	ui._text(ui.left_area,"第 %d 回合" % state.turn,237,100,32,UI.CREAM,1,true,182)
+	var academy := str(state.get("academy",""))
+	if not academy.is_empty():
+		ui._text(ui.left_area,"学院 · "+academy,212,143,21,UI.GOLD,1,true,330)
+	if game.battle_mode == "trial" and game.trial_ui != null and game.preview_spell == "":
+		_trial_banner()
+	var environment := str(state.get("environment",""))
+	if not environment.is_empty():
+		ui._banner(root,"环境 · %s：%s" % [environment,ENV_SHORT.get(environment,"")],960,66,840,43,22,"trim_teal",2)
 	var phase := "我方行动"
 	if state.active == "enemy": phase = "对方结算" if engine.turn_phase == "enemy_attack" else "对方行动"
 	elif game.fx.closing: phase = "我方结算"
@@ -82,15 +96,15 @@ func _hand() -> void:
 		holder.mouse_entered.connect(_draw_preview.bind(i))
 		holder.mouse_exited.connect(_draw_preview.bind(maxi(0,selected)))
 		var cost := _cost(id)
-		if cost != int(engine.by_id[id].cost):
+		var card_info: Dictionary = engine.get_card(id)
+		var printed_cost := int(card_info.cost)
+		var base_key := str(card_info.get("baseId", id))
+		if engine.by_id.has(base_key): printed_cost = int(engine.by_id[base_key].cost)
+		if cost != printed_cost:
 			ui._banner(holder,"%d 费" % cost,28,20,68,35,18,"teal",0)
 
 func _cost(id: String) -> int:
-	var card: Dictionary = engine.by_id[id]
-	if state.free_next.player: return 0
-	var discount := int(state.hand_discount.player)
-	if state.partner_discount.player and card.type=="character": discount += 1
-	return maxi(0,int(card.cost)-discount)
+	return engine.card_cost("player",id)
 
 func _draw_preview(index: int) -> void:
 	if not is_instance_valid(root) or not root.is_visible_in_tree() or root.is_queued_for_deletion(): return
@@ -104,7 +118,7 @@ func _draw_preview(index: int) -> void:
 		ui._text(preview,"下回合抽 %d 张" % BattleEngine.natural_draws(state.turn+1),140,445,25,UI.INK)
 		return
 	var id := str(hand[index])
-	var card: Dictionary = engine.by_id[id]
+	var card: Dictionary = engine.get_card(id)
 	var large_card := ui._card(preview,id,140,196,224,game._show_card_detail.bind(id))
 	large_card.set_meta("action","预览"+id)
 	large_card.accessibility_name = "预览"+str(card.name)
@@ -112,6 +126,7 @@ func _draw_preview(index: int) -> void:
 	if index == selected:
 		if state.locked.player: tips = ["本回合不能再出牌","点击沙漏结束回合"]
 		elif _cost(id) > int(state.mana.player): tips = ["魔力不足","点击沙漏结束回合"]
+		elif card.type == "creature": tips = ["选择我方空位","可直接放前排或后排"]
 		elif engine.is_summon(id): tips = ["选择我方一列","优先召唤到前排"]
 		elif card.type == "character": tips = ["选择我方空位","部署伙伴"]
 		elif card.target == "global": tips = ["点选任意位置","施放此牌"]
@@ -126,9 +141,10 @@ func _cell(side: String, col: int, row: int, y: int) -> void:
 	var hero := col==1 and row==1
 	var cell := ui._hit(root,"%s_%d_%d" % [side,col,row],x,y,359,174,game._battle_cell_clicked.bind(col,row,side),false)
 	if selected >= 0:
-		var card: Dictionary = engine.by_id[state.hands.player[selected]]
+		var card: Dictionary = engine.get_card(str(state.hands.player[selected]))
 		var appropriate := true
-		if engine.is_summon(card.id): appropriate = side=="player" and row == engine.summon_row(side,col)
+		if card.type == "creature": appropriate = side == "player"
+		elif engine.is_summon(card.id): appropriate = side=="player" and row == engine.summon_row(side,col)
 		elif card.type=="character": appropriate = side=="player"
 		elif card.target=="enemy_column": appropriate = side=="enemy"
 		elif card.target in ["ally_column","self_column"]: appropriate = side=="player"
@@ -141,15 +157,22 @@ func _cell(side: String, col: int, row: int, y: int) -> void:
 			cell.focus_exited.connect(light.hide)
 			cell.add_theme_stylebox_override("normal",ui._box(Color("#ffe69a0f"),Color("#ffdc866b"),2))
 	if hero:
-		var label := "我方" if side=="player" else "对手"
+		var boss := side == "enemy" and int(state.get("hero_max",{}).get("enemy",20)) > 20
+		var label := "我方" if side=="player" else ("Boss 巫师" if boss else "对手")
+		var tip_name := "我方巫师" if side=="player" else ("Boss 巫师" if boss else "对手巫师")
+		var hp_max := int(state.get("hero_max",{}).get(side,20))
+		var plate_w := 132 if boss else 92
+		var plate_x := x - 137 if not boss else x - 157
 		_token(engine.heroes[side],side,x,y,.98,int(state.heroes[side]))
-		ui._banner(root,label,x-137,y-2,92,47,21,"red" if side=="player" else "teal",3)
-		cell.tooltip_text = "%s巫师  生命 %d / 20" % [label,int(state.heroes[side])]
+		ui._banner(root,label,plate_x,y-2,plate_w,47,20 if boss else 21,"red" if side=="player" else "teal",3 if not boss else 1)
+		cell.tooltip_text = "%s  生命 %d / %d" % [tip_name,int(state.heroes[side]),hp_max]
 	if not unit.is_empty():
-		var art := str(unit.id) if unit.id!="TOKEN" else str(TOKEN_ART.get(unit.name,"S12"))
+		var art := str(unit.id)
+		if unit.id == "TOKEN": art = str(TOKEN_ART.get(unit.name,"S12"))
+		elif bool(unit.get("isToken",false)): art = str(unit.get("baseId",unit.id))
 		var cx := x
 		_token(unit,side,cx,y-6,.84,int(unit.hp),art)
-		var attack := int(unit.attack)+int(unit.status.get("attack_buff",0))
+		var attack := engine.effective_attack(unit)
 		var summary := "攻击 %d" % attack
 		if unit.get("taunt",false): ui._banner(root,"嘲讽",cx-89,y-44,76,35,18,"gold",1)
 		if unit.shield>0: summary += " · 护盾 %d" % unit.shield
@@ -171,6 +194,23 @@ func _token(unit: Dictionary,side: String, x: int, y: int, ratio: float, hp: int
 	ui._image(token,"hp_"+side,244,150)
 	ui._text(token,str(hp),244,150,29,UI.CREAM,0,true)
 	game.fx.attach(unit,token)
+
+func _trial_banner() -> void:
+	var index := int(game.trial_ui.stage_index)
+	if index < 0 or index >= GameTrials.STAGE_COUNT:
+		return
+	var info := GameTrials.stage(index)
+	var strip := ui._group(root,960,61,1196,50)
+	strip.z_index = 6
+	ui._plate(strip,598,25,1196,51,"teal")
+	ui._text(strip,"第%d关 · %s" % [index + 1,info.name],190,23,24,UI.GOLD,2,true,344)
+	var divider := Panel.new()
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var line_style := StyleBoxFlat.new()
+	line_style.bg_color = Color("#d2aa6499")
+	divider.add_theme_stylebox_override("panel",line_style)
+	ui._place(strip,divider,376,24,2,28)
+	ui._text(strip,"特殊规则｜" + str(info.rule),785,23,21,UI.CREAM,1,true,800)
 
 func _preview_scene() -> void:
 	var id := str(game.preview_spell)

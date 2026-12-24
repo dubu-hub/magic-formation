@@ -8,19 +8,21 @@ const SEPIA := Color("#704120")
 const RED := Color("#80261b")
 const TEAL := Color("#194e47")
 const DISPLAY := preload("res://assets/ui/formation.ttf")
-const BODY := preload("res://assets/fonts.otf")
+const BODY := preload("res://assets/ui/formation_text.ttf")
+const FALLBACK := preload("res://assets/fonts.otf")
 
 var content: Control
 var dialog: Control
 var toast: Control
 var sounds_on := true
+var muted := false
 var chime: AudioStreamPlayer
 var _fonts := {}
 var _focus_before_dialog: Control
 
 func _setup_ui() -> void:
 	theme = Theme.new()
-	theme.default_font = BODY
+	theme.default_font = _typeface(0, true)
 	theme.default_font_size = 22
 	chime = AudioStreamPlayer.new()
 	chime.stream = preload("res://assets/ui/chime.wav")
@@ -109,7 +111,7 @@ func _page(art: String) -> void:
 		content.queue_free()
 	_page_art = art
 	content = _group(stage,960,540,1920,1080)
-	var env := str({"home":"sky", "guide":"desk", "album":"desk", "battle":"desk"}.get(art,art+"_bg"))
+	var env := str({"home":"sky", "guide":"desk", "album":"desk", "battle":"desk", "daily":"desk", "trial_detail":"trials_bg"}.get(art,art+"_bg"))
 	_backdrop = _image(content,"pack" if art=="pack" else "wide/"+env,960,540)
 	_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_layer(content,art+"_center")
@@ -153,14 +155,15 @@ func _image(parent: Node, art: String, x: float, y: float, w := 0.0, h := 0.0) -
 	_place(parent, pic, x,y,w,h)
 	return pic
 
-func _typeface(tracking: int) -> Font:
-	if not _fonts.has(tracking):
+func _typeface(tracking: int, body := false) -> Font:
+	var key := Vector2i(tracking, int(body))
+	if not _fonts.has(key):
 		var face := FontVariation.new()
-		face.base_font = DISPLAY
-		face.fallbacks = [BODY]
+		face.base_font = BODY if body else DISPLAY
+		face.fallbacks = [FALLBACK]
 		face.spacing_glyph = tracking
-		_fonts[tracking] = face
-	return _fonts[tracking]
+		_fonts[key] = face
+	return _fonts[key]
 
 func _text(parent: Node, caption: String, x: float, y: float, points: int, color := CREAM,
 		tracking := 0, shadow := false, max_width := 0.0, body := false) -> Label:
@@ -168,7 +171,7 @@ func _text(parent: Node, caption: String, x: float, y: float, points: int, color
 	label.text = caption
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_override("font", BODY if body else _typeface(tracking))
+	label.add_theme_font_override("font", _typeface(tracking, body))
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color",color)
 	if shadow:
@@ -187,6 +190,7 @@ func _text(parent: Node, caption: String, x: float, y: float, points: int, color
 func _left(parent: Node, caption: String, x: float, y: float, points: int, color := INK,
 		max_width := 0.0, body := false) -> Label:
 	var label := _text(parent,caption,x,y,points,color,1,false,max_width,body)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label.position.x = x
 	return label
 
@@ -203,6 +207,42 @@ func _fill(parent: Control, style: StyleBox) -> Panel:
 	pane.add_theme_stylebox_override("panel",style)
 	_place(parent,pane,parent.size.x/2,parent.size.y/2,parent.size.x,parent.size.y)
 	return pane
+
+# Measurements describe the printed area, not the shadow/transparent bleed of the texture.
+func _paper(parent: Node, x: float, y: float, w: float, h: float) -> TextureRect:
+	return _image(parent,"paper",x,y,w*1000.0/928.0,h*780.0/700.0)
+
+func _rule(parent: Node, x: float, y: float, w: float, vertical := false) -> void:
+	var line := ColorRect.new()
+	line.color = Color("#88502265")
+	_place(parent,line,x,y,1.5 if vertical else w,w if vertical else 1.5)
+	var jewel := ColorRect.new()
+	jewel.color = Color("#935921")
+	_place(parent,jewel,x,y,8,8)
+	jewel.rotation = PI/4
+
+func _section(parent: Node, caption: String, x: float, y: float, width: float, points := 28) -> void:
+	var title := _text(parent,caption,x,y,points,SEPIA,3,false,width-90)
+	var length := (width-title.size.x)*0.5-16
+	for side in [-1,1]:
+		var wing := _image(parent,"wing",x+side*(width-length)/2,y+1,length,22)
+		wing.flip_h = side < 0
+		wing.modulate = Color("#955b2e")
+
+func _landscape(parent: Node, index: int, x: float, y: float, w: float) -> void:
+	var h := w*0.625
+	var frame := _group(parent,x,y,w+20,h+20)
+	var wood := _box(Color("#48241b"),Color("#865024"),2,5)
+	wood.shadow_color = Color("#4c210d65")
+	wood.shadow_size = 10
+	wood.shadow_offset = Vector2(0,4)
+	_fill(frame,wood)
+	_fill(_group(frame,w/2+10,h/2+10,w+10,h+10),_box(Color.TRANSPARENT,GOLD,2,2))
+	_image(frame,"trial_env_%d" % (index+1),w/2+10,h/2+10,w,h)
+
+func _seal(parent: Node, house: Dictionary, x: float, y: float, w: float) -> void:
+	_image(parent,"trial_house_"+str(house.id),x,y,w,w)
+	_text(parent,str(house.seal),x,y-2,roundi(w*0.35),CREAM,0,true)
 
 func _plate(parent: Node, x: float, y: float, w: float, h: float, skin: String) -> void:
 	if skin.begins_with("trim_"):
@@ -224,7 +264,7 @@ func _banner(parent: Node, title: String, x: float, y: float, w: float, h: float
 	_text(parent,title,x,y-2,points,CREAM,tracking,true,text_width)
 
 func _click() -> void:
-	if sounds_on: chime.play()
+	if sounds_on and not muted: chime.play()
 
 func _button_state(button: Button) -> void:
 	if button.disabled: return
@@ -317,7 +357,7 @@ func _card(parent: Node, id: String, x: float, y: float, w: float, callback := C
 	var outline := Panel.new()
 	outline.add_theme_stylebox_override("panel",edge)
 	_place(holder,outline,w/2,h/2,w+2*pad,h+2*pad)
-	var art := _image(holder,"res://assets/cards/%s.webp" % id,w/2,h/2,w,h)
+	var art := _image(holder,GameEconomy.art_path(id),w/2,h/2,w,h)
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if dim: art.modulate = Color(0.54,0.50,0.52)
 	return holder
@@ -349,7 +389,7 @@ func _popup(title: String, w: int, h: int) -> Control:
 			_close_dialog())
 	var panel := _group(dialog,960,550,w,h)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_image(panel,"paper",w/2,h/2,w*1000/928.0,h*780/700.0)
+	_paper(panel,w/2,h/2,w,h)
 	_banner(panel,title,w/2,20,minf(w-170,480),86,36)
 	var exit := _icon(panel,"x","关闭",w-52,48,_close_dialog)
 	exit.grab_focus()

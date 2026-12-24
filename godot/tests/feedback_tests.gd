@@ -87,6 +87,7 @@ func _run() -> void:
 	check(saved == game.save_data,"Preview isolated from progress")
 	await budget()
 	await play_turn()
+	await chain_feedback()
 	await round_notices()
 	game.queue_free()
 	await process_frame
@@ -160,7 +161,7 @@ func play_turn() -> void:
 	check(b.state.turn == 2 and not f.closing,"Round settled once")
 
 func round_notices() -> void:
-	game.start_battle()
+	game.start_battle("格兰芬多")
 	var f := game.fx
 	f.set_process(false)
 	var b := game.battle
@@ -189,3 +190,26 @@ func round_notices() -> void:
 	f.advance(150)
 	check(s.turn==16 and f.exhaustion_text=="魔法枯竭：巫师 -2 HP" and f.reshuffle_until.enemy>f.now,"Round sixteen and opponent shuffle can appear together")
 	await shot("round16")
+
+func chain_feedback() -> void:
+	start("S06")
+	var f := game.fx
+	var b := game.battle
+	var s := b.state
+	s.boards.enemy.clear()
+	s.boards.enemy.append(b._new_unit("C11",0,0,"enemy"))
+	f.advance(f.effects[0].hit + 1.0)
+	check(f.chain_until < 0.0,"First spell does not start a chain")
+	s.hands.player = ["S01"]
+	s.mana.player = 10
+	var second_action := b.commit_card("player",0,0)
+	f.play(second_action)
+	var echo: Dictionary = f.effects.back()
+	f.advance(maxf(0.0,echo.start + echo.hit - f.now) + 1.0)
+	check(f.chain_until == f.now + 600.0,"Spell chain queues a 600 ms golden notice")
+	check(b.get_unit("enemy",0,0).is_empty(),"Second spell resolves with chain damage +1")
+	await shot("chain")
+	f.advance(599.0)
+	check(f.now < f.chain_until,"Spell chain notice is still visible at 599 ms")
+	f.advance(1.0)
+	check(f.now == f.chain_until,"Spell chain notice ends exactly after 600 ms")

@@ -13,6 +13,7 @@ const SERIF := preload("res://assets/ui/formation.ttf")
 var face := FontVariation.new()
 var bold := FontVariation.new()
 var chip := StyleBoxFlat.new()
+var gold_chip := StyleBoxFlat.new()
 
 func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -20,12 +21,16 @@ func _init() -> void:
 	size = Vector2(1920,1080)
 	face.base_font = SERIF
 	face.fallbacks = [BODY]
-	bold.base_font = BODY
-	bold.variation_embolden = .45
+	bold.base_font = SERIF
+	bold.fallbacks = [BODY]
 	chip.bg_color = PAPER
 	chip.border_color = INK
 	chip.set_corner_radius_all(13)
 	chip.set_border_width_all(2)
+	gold_chip.bg_color = Color("#35210fee")
+	gold_chip.border_color = Color("#ffd466")
+	gold_chip.set_corner_radius_all(14)
+	gold_chip.set_border_width_all(3)
 
 static func cell(side: String, col: int, row: int) -> Vector2:
 	return Vector2(COLS[col],339-183*row if side == "enemy" else 521+183*row)
@@ -49,6 +54,13 @@ func pill(at: Vector2, text: String, color := INK, pts := 21) -> void:
 	var w := bold.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pts).x+36
 	draw_style_box(chip,Rect2(at-Vector2(w,38)*.5,Vector2(w,38)))
 	lettering(at,text,pts,color,0,bold)
+
+func gold_pill(at: Vector2, text: String, pts := 30) -> void:
+	var w := bold.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pts).x+76
+	draw_style_box(gold_chip,Rect2(at-Vector2(w,54)*.5,Vector2(w,54)))
+	draw_arc(at-Vector2(w*.5-7,0),15,-1.5,1.5,12,Color("#ffe38d"),3,true)
+	draw_arc(at+Vector2(w*.5-7,0),15,PI-1.5,PI+1.5,12,Color("#ffe38d"),3,true)
+	lettering(at+Vector2(0,-1),text,pts,Color("#ffd76f"),0,bold)
 
 func segment(a: Vector2,b: Vector2,c: Color,w := 2.0) -> void:
 	draw_line(a,b,c,w,true)
@@ -117,7 +129,7 @@ func glyph(id: String, c: Color) -> void:
 			if id == "disguise":
 				for d in [-1,1]: draw_circle(Vector2(2.4*d,0),1.2,Color(INK,c.a))
 			else: draw_circle(Vector2.ZERO,1.7,Color(INK,c.a))
-		"atk_up","atk_down","no_move","no_attack":
+		"atk_up","atk_down","atk_halved","no_move","no_attack":
 			if id == "no_move":
 				draw_circle(Vector2(0,-2),2.8,c)
 				draw_circle(Vector2(-1,3),2,c)
