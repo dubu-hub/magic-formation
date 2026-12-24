@@ -1,0 +1,46 @@
+[
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-d2.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-d.png",
+    "seed": 131381,
+    "denoise": 0.98,
+    "steps": 30,
+    "grow_mask_by": 2,
+    "prompt": "(a small black Niffler magical beast:1.4), dark charcoal-brown fur, long flat platypus-like bill, shiny round black eyes, little head peeking out from the top of an old brown leather suitcase, one tiny paw, vintage storybook gouache, warm forest light",
+    "avoid": "white fur, grey fur, mouse, rat, bird, pigeon, feather, wings, beak, hamster, cat, toy, person, hand, bag, leather, empty, text, watermark, frame, cartoon, deformed"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-d3.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-d.png",
+    "seed": 131382,
+    "denoise": 0.98,
+    "steps": 30,
+    "grow_mask_by": 2,
+    "prompt": "(a small black Niffler magical beast:1.4), dark charcoal-brown fur, long flat platypus-like bill, shiny round black eyes, little head peeking out from the top of an old brown leather suitcase, one tiny paw, vintage storybook gouache, warm forest light",
+    "avoid": "white fur, grey fur, mouse, rat, bird, pigeon, feather, wings, beak, hamster, cat, toy, person, hand, bag, leather, empty, text, watermark, frame, cartoon, deformed"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-d4.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-d.png",
+    "seed": 131383,
+    "denoise": 0.94,
+    "steps": 30,
+    "grow_mask_by": 2,
+    "prompt": "(a small black Niffler magical beast:1.4), dark charcoal-brown fur, long flat platypus-like bill, shiny round black eyes, little head peeking out from the top of an old brown leather suitcase, one tiny paw, vintage storybook gouache, warm forest light",
+    "avoid": "white fur, grey fur, mouse, rat, bird, pigeon, feather, wings, beak, hamster, cat, toy, person, hand, bag, leather, empty, text, watermark, frame, cartoon, deformed"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-d5.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-d.png",
+    "seed": 131384,
+    "denoise": 0.98,
+    "steps": 30,
+    "grow_mask_by": 3,
+    "prompt": "Niffler, cute small black furry platypus-like creature with long dark snout and round shiny eyes, dark fur, peeking out of the old leather suitcase, looking at viewer, vintage storybook gouache, warm light",
+    "avoid": "white fur, grey fur, mouse, rat, bird, pigeon, feather, wings, beak, hamster, cat, toy, human, person, hand, bag, leather, empty, text, watermark, frame, cartoon, deformed"
+  }
+]

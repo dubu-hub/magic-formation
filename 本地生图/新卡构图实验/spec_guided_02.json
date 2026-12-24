@@ -1,0 +1,87 @@
+[
+  {
+    "key": "C13guide",
+    "layout": "新卡构图实验/guides/C13-guide.png",
+    "seed": 131341,
+    "denoise": 0.73,
+    "steps": 30,
+    "prompt": "(a terrifying bipedal werewolf:1.45), howling with head thrown back, grey-brown shaggy fur, torn shirt, positioned on the right, (huge full moon in the upper-left sky:1.4), cold blue moonlight rim lighting, dark haunted forest, leafless twisted trees, crooked wooden Shrieking Shack, low ground fog, dark midnight blue, gothic vintage storybook gouache, rough brushstrokes, high contrast",
+    "avoid": "cute, cartoon, flat vector, clipart, quadruped, normal wolf on four legs, warm light, sunlight, lamp, fire, red orange, daylight, two werewolves, extra limbs, empty background, plain sky, photo, 3d render",
+    "style": "dark gothic vintage British storybook illustration, hand-painted gouache, rough thick brush strokes, cold blue monochrome with charcoal shadows, dramatic moonlight rim light, parchment grain, high contrast, atmospheric, masterpiece"
+  },
+  {
+    "key": "C13guide",
+    "layout": "新卡构图实验/guides/C13-guide.png",
+    "seed": 131341,
+    "denoise": 0.77,
+    "steps": 30,
+    "prompt": "(a terrifying bipedal werewolf:1.45), howling with head thrown back, grey-brown shaggy fur, torn shirt, positioned on the right, (huge full moon in the upper-left sky:1.4), cold blue moonlight rim lighting, dark haunted forest, leafless twisted trees, crooked wooden Shrieking Shack, low ground fog, dark midnight blue, gothic vintage storybook gouache, rough brushstrokes, high contrast",
+    "avoid": "cute, cartoon, flat vector, clipart, quadruped, normal wolf on four legs, warm light, sunlight, lamp, fire, red orange, daylight, two werewolves, extra limbs, empty background, plain sky, photo, 3d render",
+    "style": "dark gothic vintage British storybook illustration, hand-painted gouache, rough thick brush strokes, cold blue monochrome with charcoal shadows, dramatic moonlight rim light, parchment grain, high contrast, atmospheric, masterpiece"
+  },
+  {
+    "key": "C13guide",
+    "layout": "新卡构图实验/guides/C13-guide.png",
+    "seed": 131343,
+    "denoise": 0.70,
+    "steps": 30,
+    "prompt": "(a terrifying bipedal werewolf:1.45), howling with head thrown back, grey-brown shaggy fur, torn shirt, positioned on the right, (huge full moon in the upper-left sky:1.4), cold blue moonlight rim lighting, dark haunted forest, leafless twisted trees, crooked wooden Shrieking Shack, low ground fog, dark midnight blue, gothic vintage storybook gouache, rough brushstrokes, high contrast",
+    "avoid": "cute, cartoon, flat vector, clipart, quadruped, normal wolf on four legs, warm light, sunlight, lamp, fire, red orange, daylight, two werewolves, extra limbs, empty background, plain sky, photo, 3d render",
+    "style": "dark gothic vintage British storybook illustration, hand-painted gouache, rough thick brush strokes, cold blue monochrome with charcoal shadows, dramatic moonlight rim light, parchment grain, high contrast, atmospheric, masterpiece"
+  },
+  {
+    "key": "C13guide",
+    "layout": "新卡构图实验/guides/C13-guide.png",
+    "seed": 131344,
+    "denoise": 0.70,
+    "steps": 30,
+    "prompt": "(a terrifying bipedal werewolf:1.45), howling with head thrown back, grey-brown shaggy fur, torn shirt, positioned on the right, (huge full moon in the upper-left sky:1.4), cold blue moonlight rim lighting, dark haunted forest, leafless twisted trees, crooked wooden Shrieking Shack, low ground fog, dark midnight blue, gothic vintage storybook gouache, rough brushstrokes, high contrast",
+    "avoid": "cute, cartoon, flat vector, clipart, quadruped, normal wolf on four legs, warm light, sunlight, lamp, fire, red orange, daylight, two werewolves, extra limbs, empty background, plain sky, photo, 3d render",
+    "style": "dark gothic vintage British storybook illustration, hand-painted gouache, rough thick brush strokes, cold blue monochrome with charcoal shadows, dramatic moonlight rim light, parchment grain, high contrast, atmospheric, masterpiece"
+  },
+  {
+    "key": "C14guide",
+    "layout": "新卡构图实验/guides/C14-guide.png",
+    "seed": 131342,
+    "denoise": 0.58,
+    "steps": 30,
+    "prompt": "(one single tabby cat:1.5), sitting neatly centered on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, detailed striped brown and silver-grey fur, (fine silver magical transformation dust swirling around the cat:1.35), faint silver glowing outline, old stone wall, warm glowing arched window bokeh, simple background, warm brown and silver grey palette, vintage British storybook gouache, finely detailed fur",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails"
+  },
+  {
+    "key": "C14guide",
+    "layout": "新卡构图实验/guides/C14-guide.png",
+    "seed": 131342,
+    "denoise": 0.61,
+    "steps": 30,
+    "prompt": "(one single tabby cat:1.5), sitting neatly centered on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, detailed striped brown and silver-grey fur, (fine silver magical transformation dust swirling around the cat:1.35), faint silver glowing outline, old stone wall, warm glowing arched window bokeh, simple background, warm brown and silver grey palette, vintage British storybook gouache, finely detailed fur",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails"
+  },
+  {
+    "key": "C14guide",
+    "layout": "新卡构图实验/guides/C14-guide.png",
+    "seed": 131342,
+    "denoise": 0.64,
+    "steps": 30,
+    "prompt": "(one single tabby cat:1.5), sitting neatly centered on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, detailed striped brown and silver-grey fur, (fine silver magical transformation dust swirling around the cat:1.35), faint silver glowing outline, old stone wall, warm glowing arched window bokeh, simple background, warm brown and silver grey palette, vintage British storybook gouache, finely detailed fur",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails"
+  },
+  {
+    "key": "C14guide",
+    "layout": "新卡构图实验/guides/C14-guide.png",
+    "seed": 131343,
+    "denoise": 0.58,
+    "steps": 30,
+    "prompt": "(one single tabby cat:1.5), sitting neatly centered on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, detailed striped brown and silver-grey fur, (fine silver magical transformation dust swirling around the cat:1.35), faint silver glowing outline, old stone wall, warm glowing arched window bokeh, simple background, warm brown and silver grey palette, vintage British storybook gouache, finely detailed fur",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails"
+  },
+  {
+    "key": "C14guide",
+    "layout": "新卡构图实验/guides/C14-guide.png",
+    "seed": 131344,
+    "denoise": 0.61,
+    "steps": 30,
+    "prompt": "(one single tabby cat:1.5), sitting neatly centered on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, detailed striped brown and silver-grey fur, (fine silver magical transformation dust swirling around the cat:1.35), faint silver glowing outline, old stone wall, warm glowing arched window bokeh, simple background, warm brown and silver grey palette, vintage British storybook gouache, finely detailed fur",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails"
+  }
+]

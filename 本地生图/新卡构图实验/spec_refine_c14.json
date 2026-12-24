@@ -1,0 +1,29 @@
+[
+  {
+    "key": "C14refine",
+    "layout": "E:/学家多酒/哈利波特/output/imagegen/新卡构图试稿-02/C14guide-131342-d0.61.png",
+    "seed": 131342,
+    "denoise": 0.24,
+    "steps": 28,
+    "prompt": "(one single tabby cat:1.5), sitting centred on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, finely detailed brown and silver-grey striped fur, fine silver magical transformation dust swirling around its body, old stone wall, warm glowing arched window bokeh, simplified background, warm brown and silver grey palette, vintage British storybook gouache, rich painterly texture",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails, blurry"
+  },
+  {
+    "key": "C14refine",
+    "layout": "E:/学家多酒/哈利波特/output/imagegen/新卡构图试稿-02/C14guide-131342-d0.61.png",
+    "seed": 131342,
+    "denoise": 0.32,
+    "steps": 28,
+    "prompt": "(one single tabby cat:1.5), sitting centred on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, finely detailed brown and silver-grey striped fur, fine silver magical transformation dust swirling around its body, old stone wall, warm glowing arched window bokeh, simplified background, warm brown and silver grey palette, vintage British storybook gouache, rich painterly texture",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails, blurry"
+  },
+  {
+    "key": "C14refine",
+    "layout": "E:/学家多酒/哈利波特/output/imagegen/新卡构图试稿-02/C14guide-131342-d0.61.png",
+    "seed": 131342,
+    "denoise": 0.40,
+    "steps": 28,
+    "prompt": "(one single tabby cat:1.5), sitting centred on old stone steps, tail curled around paws, bright amber eyes, serious intelligent expression, finely detailed brown and silver-grey striped fur, fine silver magical transformation dust swirling around its body, old stone wall, warm glowing arched window bokeh, simplified background, warm brown and silver grey palette, vintage British storybook gouache, rich painterly texture",
+    "avoid": "multiple cats, two cats, group, kittens, people, girl, witch, hat, dog, chandelier, cathedral, clouds, snow, flying, flat vector, clipart, photo, 3d, cartoon, extra limbs, extra tails, blurry"
+  }
+]

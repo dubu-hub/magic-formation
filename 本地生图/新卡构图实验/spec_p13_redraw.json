@@ -1,0 +1,10 @@
+[
+  {
+    "key": "P13",
+    "seed": 131427,
+    "width": 704, "height": 760, "steps": 26, "cfg": 7,
+    "prompt": "(Newt Scamander:1.2), solo handsome young male wizard, tousled wavy dark brown hair, gentle attentive expression, wearing a worn brown tweed overcoat and a sage green wool scarf, (carrying a battered vintage brown leather suitcase by the handle:1.28), a tiny black furry Niffler peeking through the gap of the suitcase, knee up portrait, a faint spectral twig Bowtruckle and a translucent Mooncalf at his feet, edge of the Forbidden Forest, distant Hogwarts castle towers in mist, warm browns and muted grey green",
+    "style": "vintage British fantasy storybook illustration, hand-painted gouache on aged parchment, delicate ink lines, soft luminous overcast light, detailed expressive face, beautifully textured painterly illustration",
+    "avoid": "animal head, furry man, group, second person, woman, old man, beard, glasses, hat, wand, modern, extra fingers, fused fingers, extra hands, extra arms, malformed hands, bad hands, duplicate, cut off head, cropped face, chibi"
+  }
+]

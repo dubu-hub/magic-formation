@@ -1,0 +1,79 @@
+[
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-a.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler.png",
+    "seed": 131351,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 10,
+    "prompt": "(a small black furry Niffler peeking out from the slightly open old brown leather suitcase:1.4), long dark snout, tiny curious bright eyes, small clawed paws on the rim of the case, dark velvet black fur, one niffler head and shoulders, painterly storybook illustration, warm muted forest light",
+    "avoid": "human, man, person, second animal, text, watermark, frame, deformed, cartoon, bright colors, modern"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-b.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler.png",
+    "seed": 131352,
+    "denoise": 0.85,
+    "steps": 30,
+    "grow_mask_by": 8,
+    "prompt": "(a small black furry Niffler peeking out from the slightly open old brown leather suitcase:1.4), long dark snout, tiny curious bright eyes, small clawed paws on the rim of the case, dark velvet black fur, one niffler head and shoulders, painterly storybook illustration, warm muted forest light",
+    "avoid": "human, man, person, second animal, text, watermark, frame, deformed, cartoon, bright colors, modern"
+  },
+  {
+    "key": "P13mooncalf",
+    "name": "P13-mooncalf-a.png",
+    "input": "新卡构图实验/inputs/P13-131322-mooncalf.png",
+    "seed": 131353,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 8,
+    "prompt": "(a faint translucent ghostly outline of a baby Mooncalf:1.35), slender young deer-like magical creature, very long thin legs, large gentle eyes, pale unearthly blue-white light, semi-transparent shimmering spirit, soft glowing rim, magical dust, standing in dark forest foreground, vintage storybook gouache",
+    "avoid": "solid opaque body, real animal, normal deer, bright colors, cute cartoon, human, text, watermark, frame, many animals, two heads, extra limbs, deformed"
+  },
+  {
+    "key": "I13niffler",
+    "name": "I13-niffler-a.png",
+    "input": "新卡构图实验/inputs/I13-131321-niffler.png",
+    "seed": 131354,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 12,
+    "prompt": "(a cute small black furry Niffler peeking over the edge of the open leather suitcase:1.4), long dark snout, shiny round curious eyes, little paws resting on the brown leather rim, dark black-brown fur, warm golden magical glow from the box lighting its face, painterly storybook still life illustration",
+    "avoid": "human, man, person, whole body, multiple animals, two heads, coin, text, watermark, frame, modern, plastic, cartoon, deformed"
+  },
+  {
+    "key": "I13niffler",
+    "name": "I13-niffler-b.png",
+    "input": "新卡构图实验/inputs/I13-131321-niffler.png",
+    "seed": 131355,
+    "denoise": 0.88,
+    "steps": 30,
+    "grow_mask_by": 10,
+    "prompt": "(a cute small black furry Niffler peeking over the edge of the open leather suitcase:1.4), long dark snout, shiny round curious eyes, little paws resting on the brown leather rim, dark black-brown fur, warm golden magical glow from the box lighting its face, painterly storybook still life illustration",
+    "avoid": "human, man, person, whole body, multiple animals, two heads, coin, text, watermark, frame, modern, plastic, cartoon, deformed"
+  },
+  {
+    "key": "I13puffskein",
+    "name": "I13-puffskein-a.png",
+    "input": "新卡构图实验/inputs/I13-131321-puffskein.png",
+    "seed": 131356,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 10,
+    "prompt": "(a small round cream-colored fluffy Puffskein:1.4), adorable fuzzy furball with tiny black eyes and a little pink tongue, sitting on the stone floor beside the old leather suitcase, warm golden light, vintage storybook still life illustration, soft fur details",
+    "avoid": "human, man, dog, rabbit, cat, large animal, two heads, text, watermark, frame, plastic, cartoon, deformed"
+  },
+  {
+    "key": "I13bowtruckle",
+    "name": "I13-bowtruckle-a.png",
+    "input": "新卡构图实验/inputs/I13-131321-bowtruckle.png",
+    "seed": 131357,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 8,
+    "prompt": "(a tiny green and brown twig creature Bowtruckle:1.35), small twig-like sprite with a leafy head and round curious eyes, tiny twig fingers clutching the edge of the open leather suitcase, peeking around the corner, vintage storybook still life illustration, warm golden rim light",
+    "avoid": "human, insect, spider, plant only, large animal, text, watermark, frame, plastic, cartoon, deformed, extra eyes"
+  }
+]

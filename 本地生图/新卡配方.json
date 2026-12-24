@@ -1,0 +1,75 @@
+{
+  "model": "DreamShaper_8_pruned.safetensors",
+  "sampler": "dpmpp_2m",
+  "scheduler": "karras",
+  "steps": 28,
+  "cfg": 7,
+  "style": "vintage British children’s fantasy storybook illustration, hand-painted gouache and watercolor, fine ink outlines, parchment paper grain, textured brush strokes, atmospheric depth, luminous painterly lighting, exquisitely detailed, masterpiece",
+  "negative": "text, letters, watermark, signature, logo, border, frame, card, collage, photograph, 3d render, CGI, plastic, anime, modern, blurry, deformed, bad anatomy",
+  "cards": {
+    "P13": {
+      "name": "纽特·斯卡曼德",
+      "category": "伙伴卡",
+      "cost": 5,
+      "tags": [
+        "传说",
+        "可收藏"
+      ],
+      "aspect": "人物 + 箱子 + 小动物三角构图；主体占卡面 60%–65%",
+      "prompt": "centered young wizard Newt Scamander from knees up, wavy dark brown hair, kind gentle face, worn brown tweed overcoat, long grey-green scarf, holding a battered old leather suitcase at his side, (a tiny black Niffler peeking out from the suitcase:1.3), a small green twig Bowtruckle on his shoulder, faint translucent ghostly Mooncalf at his feet, triangular composition, Forbidden Forest edge, distant Hogwarts castle towers on a hill, warm brown and sage green, vintage British storybook gouache",
+      "avoid": "animal head, furry man, woman, old man, beard, two men, monster, elf ears, modern clothes, hoodie, hat, glasses, thick gold background, extra limbs, extra fingers, photo, cartoon, chibi",
+      "width": 704,
+      "height": 760,
+      "seed": 131311
+    },
+    "I13": {
+      "name": "神奇动物皮箱",
+      "category": "物品卡",
+      "cost": 2,
+      "tags": [
+        "可收藏",
+        "场地"
+      ],
+      "aspect": "皮箱居中，箱口朝右上，暖光从箱内溢出；2–3 个轮廓即可",
+      "prompt": "(one old brown leather suitcase half open:1.3), lid tilted toward upper right, (warm golden magical light pouring out from inside, glowing golden rays:1.35), on grey stone floor, tiny black Niffler peeking over the rim, tiny twig Bowtruckle climbing on the side, small round cream fluffy Puffskein beside it, dark quiet stone wall, warm brown dark gold ivory, vintage storybook still life gouache, centered",
+      "avoid": "people, human hands, multiple suitcases, wheels, modern suitcase, empty box, many animals, crowd, neon, bright blue, red, lid facing left, photo, cartoon",
+      "width": 704,
+      "height": 760,
+      "seed": 131312
+    },
+    "C13": {
+      "name": "狼人",
+      "category": "神奇动物/野兽",
+      "cost": 3,
+      "tags": [
+        "可收藏",
+        "isBeast",
+        "isWerewolf"
+      ],
+      "aspect": "狼人居中偏右，满月左上，对角构图；月光是唯一冷光源，背景压暗",
+      "prompt": "(a bipedal werewolf howling at the moon:1.4), standing upright, grey-brown shaggy fur, torn shirt, placed slightly right of centre, (large full moon in the upper left:1.35), cold blue moonlight rim light, dark midnight forest, dead twisted trees, wooden Shrieking Shack silhouette, low ground fog, gothic vintage storybook gouache, rough brushstrokes, high contrast",
+      "avoid": "cute, cartoon, friendly dog, quadruped, normal wolf on four legs, two heads, extra limbs, human face, warm light, sun, lamp, fire, daylight, yellow eyes, red, orange, empty background, plain sky, photo",
+      "width": 704,
+      "height": 760,
+      "seed": 131313,
+      "style": "dark gothic vintage British storybook illustration, hand-painted gouache, rough thick brush strokes, cold blue monochrome with charcoal shadows, dramatic moonlight rim light, parchment grain, high contrast, atmospheric, masterpiece",
+      "steps": 30
+    },
+    "C14": {
+      "name": "猫",
+      "category": "临时衍生物",
+      "cost": 0,
+      "tags": [
+        "isToken",
+        "不可收藏"
+      ],
+      "aspect": "猫居中，银色变形光尘环绕，背景简化；卡面信息少，突出猫本身",
+      "prompt": "(one single tabby cat:1.45), sitting neatly centred on ancient stone steps, tail curled around paws, bright amber eyes, slightly serious face, (fine silver magical transformation dust swirling around the cat:1.3), faint silver glowing outline, old stone wall, warm glowing window bokeh, simplified background, warm brown and silver grey, vintage storybook gouache, centred",
+      "avoid": "multiple cats, two cats, three cats, four cats, group, kittens, people, girl, witch, hat, dog, chandelier, grand hall, cathedral, wide shot, full room, busy background, flying, clouds, snow, photo, cartoon, extra tails, extra ears, extra legs",
+      "width": 704,
+      "height": 760,
+      "seed": 131314,
+      "steps": 30
+    }
+  }
+}

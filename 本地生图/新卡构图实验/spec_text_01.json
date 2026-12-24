@@ -1,0 +1,82 @@
+[
+  {
+    "key": "niffler",
+    "name": "niffler-01.png",
+    "seed": 131361,
+    "width": 512,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(one small black baby Niffler:1.45), long duck-bill snout, round curious shiny eyes, head and shoulders peeking upward, soft dark charcoal fur, centred, isolated on plain warm parchment background, vintage British storybook gouache illustration, warm soft lighting, detailed fur",
+    "avoid": "multiple animals, full body, legs, coins, person, text, watermark, frame, white background, cartoon, 3d render, photo, two heads, beak, duck"
+  },
+  {
+    "key": "niffler",
+    "name": "niffler-02.png",
+    "seed": 131362,
+    "width": 512,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(one small black baby Niffler:1.45), long duck-bill snout, round curious shiny eyes, head and shoulders peeking upward, soft dark charcoal fur, centred, isolated on plain warm parchment background, vintage British storybook gouache illustration, warm soft lighting, detailed fur",
+    "avoid": "multiple animals, full body, legs, coins, person, text, watermark, frame, white background, cartoon, 3d render, photo, two heads, beak, duck"
+  },
+  {
+    "key": "niffler",
+    "name": "niffler-03.png",
+    "seed": 131363,
+    "width": 512,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(one small black baby Niffler:1.45), long duck-bill snout, round curious shiny eyes, head and shoulders peeking upward, soft dark charcoal fur, centred, isolated on plain warm parchment background, vintage British storybook gouache illustration, warm soft lighting, detailed fur",
+    "avoid": "multiple animals, full body, legs, coins, person, text, watermark, frame, white background, cartoon, 3d render, photo, two heads, beak, duck"
+  },
+  {
+    "key": "puffskein",
+    "name": "puffskein-01.png",
+    "seed": 131364,
+    "width": 512,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(one round cream-colored fluffy Puffskein:1.45), adorable fuzzy furball with two tiny black eyes and a little pink tongue, sitting, isolated on plain dark warm brown background, vintage British storybook gouache illustration, soft warm lighting, detailed fluffy fur",
+    "avoid": "multiple animals, dog, rabbit, cat, legs, person, text, watermark, frame, cartoon, 3d render, photo, two heads, big ears"
+  },
+  {
+    "key": "P13simple",
+    "name": "P13-simple-01.png",
+    "seed": 131365,
+    "width": 704,
+    "height": 760,
+    "steps": 30,
+    "prompt": "centred young human wizard Newt Scamander from knees up, wavy dark brown hair, kind gentle face, worn brown tweed coat, grey-green scarf, holding an old leather suitcase, a tiny black Niffler with long snout peeking out from the open suitcase, a little green twig Bowtruckle and a ghostly translucent Mooncalf at his feet, Forbidden Forest edge, distant Hogwarts castle, warm brown and sage green, vintage storybook gouache",
+    "avoid": "animal face, furry man, woman, old man, beard, monster, modern clothes, hat, glasses, thick gold background, extra limbs, extra fingers, photo, cartoon, chibi, two people"
+  },
+  {
+    "key": "P13simple",
+    "name": "P13-simple-02.png",
+    "seed": 131366,
+    "width": 704,
+    "height": 760,
+    "steps": 30,
+    "prompt": "centred young human wizard Newt Scamander from knees up, wavy dark brown hair, kind gentle face, worn brown tweed coat, grey-green scarf, holding an old leather suitcase, a tiny black Niffler with long snout peeking out from the open suitcase, a little green twig Bowtruckle and a ghostly translucent Mooncalf at his feet, Forbidden Forest edge, distant Hogwarts castle, warm brown and sage green, vintage storybook gouache",
+    "avoid": "animal face, furry man, woman, old man, beard, monster, modern clothes, hat, glasses, thick gold background, extra limbs, extra fingers, photo, cartoon, chibi, two people"
+  },
+  {
+    "key": "P13simple",
+    "name": "P13-simple-03.png",
+    "seed": 131367,
+    "width": 704,
+    "height": 760,
+    "steps": 30,
+    "prompt": "centred young human wizard Newt Scamander from knees up, wavy dark brown hair, kind gentle face, worn brown tweed coat, grey-green scarf, holding an old leather suitcase, a tiny black Niffler with long snout peeking out from the open suitcase, a little green twig Bowtruckle and a ghostly translucent Mooncalf at his feet, Forbidden Forest edge, distant Hogwarts castle, warm brown and sage green, vintage storybook gouache",
+    "avoid": "animal face, furry man, woman, old man, beard, monster, modern clothes, hat, glasses, thick gold background, extra limbs, extra fingers, photo, cartoon, chibi, two people"
+  },
+  {
+    "key": "P13simple",
+    "name": "P13-simple-04.png",
+    "seed": 131368,
+    "width": 704,
+    "height": 760,
+    "steps": 30,
+    "prompt": "centred young human wizard Newt Scamander from knees up, wavy dark brown hair, kind gentle face, worn brown tweed coat, grey-green scarf, holding an old leather suitcase, a tiny black Niffler with long snout peeking out from the open suitcase, a little green twig Bowtruckle and a ghostly translucent Mooncalf at his feet, Forbidden Forest edge, distant Hogwarts castle, warm brown and sage green, vintage storybook gouache",
+    "avoid": "animal face, furry man, woman, old man, beard, monster, modern clothes, hat, glasses, thick gold background, extra limbs, extra fingers, photo, cartoon, chibi, two people"
+  }
+]

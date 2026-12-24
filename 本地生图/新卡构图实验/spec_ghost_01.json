@@ -1,0 +1,50 @@
+[
+  {
+    "key": "mooncalfghost",
+    "name": "mooncalf-ghost-01.png",
+    "seed": 131391,
+    "width": 640,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(a luminous translucent ghostly Mooncalf:1.35), full body side view, slender deer-like magical creature, very long thin legs, large gentle eyes, slightly webbed feet, ethereal pale icy-blue and silver glow, semi-transparent spirit made of moonlight, soft glowing outline, silver dust, isolated on pure solid black background, vintage storybook gouache",
+    "avoid": "opaque solid body, normal animal, real deer, brown fur, bright colorful background, moon, trees, grass, solid ground, text, watermark, frame, cartoon, two heads, extra legs, photo",
+    "style": "luminous magical spirit illustration, translucent glowing contours, isolated on pure black background, high contrast, fine details, vintage storybook gouache, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, border, frame, card, collage, 3d render, plastic, anime, modern, blurry"
+  },
+  {
+    "key": "mooncalfghost",
+    "name": "mooncalf-ghost-02.png",
+    "seed": 131392,
+    "width": 640,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(a luminous translucent ghostly Mooncalf:1.35), full body side view, slender deer-like magical creature, very long thin legs, large gentle eyes, slightly webbed feet, ethereal pale icy-blue and silver glow, semi-transparent spirit made of moonlight, soft glowing outline, silver dust, isolated on pure solid black background, vintage storybook gouache",
+    "avoid": "opaque solid body, normal animal, real deer, brown fur, bright colorful background, moon, trees, grass, solid ground, text, watermark, frame, cartoon, two heads, extra legs, photo",
+    "style": "luminous magical spirit illustration, translucent glowing contours, isolated on pure black background, high contrast, fine details, vintage storybook gouache, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, border, frame, card, collage, 3d render, plastic, anime, modern, blurry"
+  },
+  {
+    "key": "bowtruckleghost",
+    "name": "bowtruckle-ghost-01.png",
+    "seed": 131393,
+    "width": 448,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(a luminous translucent ghostly Bowtruckle:1.35), tiny twig-like stick creature, slender body made of twigs, leafy green sprout on its head, round eyes, long twig fingers, full body, standing upright, ethereal pale green-gold glow, semi-transparent spirit, soft glowing outline, isolated on pure solid black background, vintage storybook gouache",
+    "avoid": "real insect, mantis, stick insect only, opaque brown wood, tree, leaves background, bright colorful background, ground, text, watermark, frame, cartoon, two heads, extra limbs, photo",
+    "style": "luminous magical spirit illustration, translucent glowing contours, isolated on pure black background, high contrast, fine details, vintage storybook gouache, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, border, frame, card, collage, 3d render, plastic, anime, modern, blurry"
+  },
+  {
+    "key": "bowtruckleghost",
+    "name": "bowtruckle-ghost-02.png",
+    "seed": 131394,
+    "width": 448,
+    "height": 512,
+    "steps": 30,
+    "prompt": "(a luminous translucent ghostly Bowtruckle:1.35), tiny twig-like stick creature, slender body made of twigs, leafy green sprout on its head, round eyes, long twig fingers, full body, standing upright, ethereal pale green-gold glow, semi-transparent spirit, soft glowing outline, isolated on pure solid black background, vintage storybook gouache",
+    "avoid": "real insect, mantis, stick insect only, opaque brown wood, tree, leaves background, bright colorful background, ground, text, watermark, frame, cartoon, two heads, extra limbs, photo",
+    "style": "luminous magical spirit illustration, translucent glowing contours, isolated on pure black background, high contrast, fine details, vintage storybook gouache, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, border, frame, card, collage, 3d render, plastic, anime, modern, blurry"
+  }
+]

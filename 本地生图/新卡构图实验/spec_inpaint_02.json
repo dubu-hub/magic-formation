@@ -1,0 +1,68 @@
+[
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-c.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-c.png",
+    "seed": 131371,
+    "denoise": 0.98,
+    "steps": 30,
+    "grow_mask_by": 2,
+    "prompt": "a small black furry baby Niffler with a long duckbill snout and bright round curious eyes, its head and shoulders peeking out from an old brown leather suitcase, dark charcoal fur, tiny paw on the rim, vintage storybook illustration, warm forest light",
+    "avoid": "bag, leather, brown blob, human, hand, coat, empty, text, watermark, frame, cartoon, deformed"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-d.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-d.png",
+    "seed": 131372,
+    "denoise": 0.98,
+    "steps": 30,
+    "grow_mask_by": 2,
+    "prompt": "a small black furry baby Niffler with a long duckbill snout and bright round curious eyes, its head and shoulders peeking out from an old brown leather suitcase, dark charcoal fur, tiny paw on the rim, vintage storybook illustration, warm forest light",
+    "avoid": "bag, leather, brown blob, human, hand, coat, empty, text, watermark, frame, cartoon, deformed"
+  },
+  {
+    "key": "P13niffler",
+    "name": "P13-niffler-e.png",
+    "input": "新卡构图实验/inputs/P13-131322-niffler-c.png",
+    "seed": 131373,
+    "denoise": 0.92,
+    "steps": 30,
+    "grow_mask_by": 4,
+    "prompt": "Niffler, a small black furry platypus-like magical beast peeking out from an old brown leather suitcase, duck bill, shiny black eyes, looking curious, dark fur, warm painterly storybook gouache",
+    "avoid": "bag, leather, cloth, human, hand, empty, text, watermark, frame, cartoon, deformed, no animal"
+  },
+  {
+    "key": "I13puffskein",
+    "name": "I13-puffskein-b.png",
+    "input": "新卡构图实验/inputs/I13-niffler-b-puffskein.png",
+    "seed": 131374,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 8,
+    "prompt": "(a round fluffy cream-colored Puffskein furball:1.4), small magical pet with two tiny black eyes and a little pink tongue, sitting on the stone floor beside the old leather suitcase, soft fluffy fur, warm golden light, vintage storybook still life illustration",
+    "avoid": "human, man, dog, rabbit, cat, large animal, two heads, empty, text, watermark, frame, plastic, cartoon, deformed"
+  },
+  {
+    "key": "I13puffskein",
+    "name": "I13-puffskein-c.png",
+    "input": "新卡构图实验/inputs/I13-niffler-b-puffskein.png",
+    "seed": 131375,
+    "denoise": 0.9,
+    "steps": 30,
+    "grow_mask_by": 8,
+    "prompt": "(a round fluffy cream-colored Puffskein furball:1.4), small magical pet with two tiny black eyes and a little pink tongue, sitting on the stone floor beside the old leather suitcase, soft fluffy fur, warm golden light, vintage storybook still life illustration",
+    "avoid": "human, man, dog, rabbit, cat, large animal, two heads, empty, text, watermark, frame, plastic, cartoon, deformed"
+  },
+  {
+    "key": "I13bowtruckle",
+    "name": "I13-bowtruckle-b.png",
+    "input": "新卡构图实验/inputs/I13-niffler-b-bowtruckle.png",
+    "seed": 131376,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 6,
+    "prompt": "(a tiny green and brown twig creature Bowtruckle:1.35), small twig-like sprite with a leafy head and round curious eyes, tiny twig fingers clutching the edge of the open leather suitcase, peeking around the corner, vintage storybook still life illustration, warm golden rim light",
+    "avoid": "human, insect, spider, plant only, large animal, text, watermark, frame, plastic, cartoon, deformed, extra eyes"
+  }
+]

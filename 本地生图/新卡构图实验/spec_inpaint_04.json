@@ -1,0 +1,13 @@
+[
+  {
+    "key": "I13bowtruckle",
+    "name": "I13-final-full.png",
+    "input": "新卡构图实验/inputs/I13-niffler-puffskein-bowtruckle.png",
+    "seed": 131376,
+    "denoise": 0.95,
+    "steps": 30,
+    "grow_mask_by": 6,
+    "prompt": "(a tiny green and brown twig creature Bowtruckle:1.35), small twig-like sprite with a leafy head and round curious eyes, tiny twig fingers clutching the edge of the open leather suitcase, peeking around the corner, vintage storybook still life illustration, warm golden rim light",
+    "avoid": "human, insect, spider, plant only, large animal, text, watermark, frame, plastic, cartoon, deformed, extra eyes"
+  }
+]

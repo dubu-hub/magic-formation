@@ -1,0 +1,93 @@
+[
+  {
+    "key": "trial_forest",
+    "name": "forest.png",
+    "width": 832,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 603822,
+    "prompt": "a winding mossy footpath into a deep enchanted ancient pine forest at dusk, a single ornate brass lantern hanging on a tree branch lighting the path, floating golden fireflies, mysterious blue green mist in the distance, towering twisting trunks framing both sides, deep emerald forest and amber light, panoramic view",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_moon",
+    "name": "moon.png",
+    "width": 832,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 151315,
+    "prompt": "large luminous full moon in a sapphire starry night sky above a misty lake in a conifer forest, silhouette of a lone wild wolf standing on a rocky outcrop on the right, silvery moonlight sparkling on the rippling lake, shades of deep midnight blue, moody wide landscape",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_potions",
+    "name": "potions.png",
+    "width": 832,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 832571,
+    "prompt": "interior of an ancient candlelit alchemy classroom in a medieval wizard academy, in the foreground a round black cauldron with glowing swirling green mist rising, apothecary bottles with amber and emerald liquids on a wooden desk, shelves of leather bound books, gothic arched windows, warm rich candle glow, cozy dark academia",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_arena",
+    "name": "arena.png",
+    "width": 832,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 752215,
+    "prompt": "wide symmetrical view of a magnificent medieval dueling hall, vaulted gothic fan tracery cathedral ceiling, red and gold banners, rows of flickering candles, a circular golden seal on stone floor at the center, a warm shaft of sunset through a high stained glass window, amber and burgundy, spectacular perspective, empty hall",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_vault",
+    "name": "vault.png",
+    "width": 832,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 924511,
+    "prompt": "vast subterranean forgotten chamber with a giant sealed circular stone door engraved with intricate serpent motifs in the distance, monumental pillars with carved snakes along a stone causeway above still water, mysterious jade green light behind the door, green fire torches, dark fantasy ancient ruins, cinematic symmetrical composition",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_atlas",
+    "name": "atlas.png",
+    "width": 896,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 721339,
+    "prompt": "a vintage illustrated fantasy world map on aged cream parchment, high bird eye view of a winding river through a vast fir forest and mountain peaks, a few distant stone towers, soft sepia brown pen and ink engraving with fine crosshatching, hand drawn cartography, atmospheric sage and sepia watercolor on ivory paper, unlabelled illustration",
+    "style": "antique hand-painted cartography, fine detailed penwork, muted colors, aged ivory paper",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  },
+  {
+    "key": "trial_honors",
+    "name": "honors.png",
+    "width": 896,
+    "height": 512,
+    "steps": 26,
+    "cfg": 7,
+    "seed": 261716,
+    "prompt": "grand trophy gallery in a gothic boarding school, antique mahogany and brass display cases filled with antique gold trophy cups and medals, garnet velvet curtains, candles glowing softly on both sides, vaulted dark oak ceiling, distant stained glass window, rich amber warm light, a sumptuous dark academic hall, empty interior, wide shot",
+    "style": "traditional painterly British fantasy storybook illustration, vintage book cover art, hand painted gouache, fine ink outlines, textured brush strokes, dramatic rim lighting, jewel toned chiaroscuro, atmospheric depth, exquisite details, rich shadows, magical dust, masterpiece",
+    "negative": "text, letters, watermark, signature, logo, typography, symbols, border, frame, triptych, black and white, plastic, modern, anime, 3d render, cgi, photo, blurry, poorly drawn, double subject, cropped subject, ugly, oversaturated, malformed hands",
+    "avoid": "people, human figures, character, portrait, human face, numbers, lettering, map labels, words, watermark, title, logo, modern buildings"
+  }
+]
