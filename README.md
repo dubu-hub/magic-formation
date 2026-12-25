@@ -50,9 +50,12 @@
 
 | 内容 | 视频原件 | 封面与宣传图 |
 | --- | --- | --- |
+| 12 月 24 日更新（界面音乐版） | [更新宣传片 MP4](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224.mp4) · [成片分镜](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-storyboard.jpg) | [三款封面与公告](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-posters.zip) · [16:9 封面](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-cover-16x9.jpg) · [公告一图流](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-announcement.jpg) |
 | 12 月 17 日更新 | [更新宣传片 MP4](https://github.com/dubu-hub/magic-formation/releases/download/archive-20261218/trailer-update-1217.mp4) | [三款封面及更新公告](https://github.com/dubu-hub/magic-formation/releases/download/archive-20261218/poster-update.zip) |
 | 首版宣传 | [实机宣传片 MP4](https://github.com/dubu-hub/magic-formation/releases/download/archive-20261218/trailer-gameplay.mp4) | [三款封面](https://github.com/dubu-hub/magic-formation/releases/download/archive-20261218/poster-launch.zip) |
 | 实机记录 | [完整实机录屏 MP4](https://github.com/dubu-hub/magic-formation/releases/download/archive-20261218/gameplay-full.mp4) | [全部封面预览](output/宣传片) |
+
+[12 月 24 日独立动效工程](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-motion-project.zip) · [完整宣传片制作源](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-source.zip) · [更新公告 TXT](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/trailer-update-1224-announcement.txt) · [宣传片文件 SHA-256](https://github.com/dubu-hub/magic-formation/releases/download/update-20261225/SHA256SUMS-promo-update-1224.txt)
 
 [剪辑工程](宣传片制作/cut)和[录制、配乐与导出脚本](宣传片制作)在主分支。重新剪辑时请先还原完整工作区，取回原始录像、逐帧图像、混音和依赖。
 
