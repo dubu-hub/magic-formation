@@ -10,7 +10,9 @@ const REEL_ITEM_HEIGHT := 150.0
 
 class PreviewGame extends "res://scripts/main.gd":
 	func _load_progress() -> Dictionary:
-		return GameEconomy.new_save(cards)
+		var save := GameEconomy.new_save(cards)
+		save["features_unlocked"] = true
+		return save
 	func _save() -> void:
 		pass
 

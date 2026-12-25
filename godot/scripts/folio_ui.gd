@@ -372,27 +372,32 @@ func _pager(parent: Node, x: float, y: float, page: int, pages: int, change: Cal
 		_image(arrow,"chevron",45,34,66).flip_h = step > 0
 		if page+step < 0 or page+step >= pages: _disable(arrow)
 
-func _popup(title: String, w: int, h: int) -> Control:
+func _popup(title: String, w: int, h: int, dismissible := true) -> Control:
 	_close_dialog()
 	_focus_before_dialog = get_viewport().gui_get_focus_owner()
 	content.process_mode = Node.PROCESS_MODE_DISABLED
 	dialog = _group(stage,960,540,1920,1080)
 	dialog.z_index = 100
+	dialog.set_meta("modal_lock", not dismissible)
 	var shade := ColorRect.new()
 	shade.color = Color(0.025,0.012,0.049,0.77)
 	_place(dialog,shade,960,540,1920,1080)
 	_shade = shade
 	_layout_display()
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			_close_dialog())
+	if dismissible:
+		shade.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+				_close_dialog())
 	var panel := _group(dialog,960,550,w,h)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_paper(panel,w/2,h/2,w,h)
 	_banner(panel,title,w/2,20,minf(w-170,480),86,36)
 	var exit := _icon(panel,"x","关闭",w-52,48,_close_dialog)
-	exit.grab_focus()
+	if dismissible:
+		exit.grab_focus()
+	else:
+		exit.hide()
 	return panel
 
 func _close_dialog() -> void:

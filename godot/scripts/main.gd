@@ -13,6 +13,8 @@ const TrialScreens := preload("res://scripts/trial_screens.gd")
 const HonorScreens := preload("res://scripts/honor_screens.gd")
 const PrebattleScreens := preload("res://scripts/prebattle_screens.gd")
 const DUEL := preload("res://scripts/duel_view.gd")
+const BILIBILI_UID := "388214644"
+const BILIBILI_URL := "https://space.bilibili.com/%s" % BILIBILI_UID
 
 var cards: Array = []
 var cards_by_id: Dictionary = {}
@@ -39,9 +41,11 @@ var prebattle_ui: PrebattleScreens
 var score := preload("res://scripts/score_player.gd").new()
 var music_on := true
 var speaker: TextureRect
+var current_version := "0.1.1"
 
 func _ready() -> void:
 	_setup_ui()
+	current_version = str(ProjectSettings.get_setting("application/config/version", current_version))
 	cards = JSON.parse_string(FileAccess.get_file_as_string("res://data/cards.json"))
 	cards_by_id = GameEconomy.card_map(cards)
 	save_data = _load_progress()
@@ -77,6 +81,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if is_instance_valid(dialog):
+			if bool(dialog.get_meta("modal_lock", false)):
+				return
 			_close_dialog()
 			return
 		match current_screen:
@@ -107,6 +113,7 @@ func show_menu() -> void:
 	_save()
 	_enter("menu")
 	_balance(int(save_data.currency),1499,106)
+	_text(left_area,"学家多酒团队 · v%s" % current_version,490,662,21,GOLD,1,true,650,true)
 	var audio := _icon(header_right,"music","切换声音",1684,106,_toggle_mute)
 	speaker = audio.get_child(0)
 	_update_speaker()
@@ -135,7 +142,35 @@ func show_menu() -> void:
 		_text(button,item[0],81,120,26,CREAM,2,true,158)
 		if i == 1 and _claimable() > 0:
 			_image(button,"twinkle",117,24,42)
-	honor_ui.announce(unlocked)
+	if bool(save_data.get("features_unlocked", false)):
+		honor_ui.announce(unlocked)
+	_show_feature_gate()
+
+func _show_feature_gate() -> void:
+	if bool(save_data.get("features_unlocked", false)):
+		return
+	var p := _popup("关注解锁全部功能",860,560,false)
+	_text(p,"关注 UP 主，解锁全部功能",430,145,36,INK,2,true,700,true)
+	_text(p,"学家多酒团队",430,205,27,SEPIA,2,false,700,true)
+	_text(p,"B站 ID：%s" % BILIBILI_UID,430,255,28,TEAL,1,true,700,true)
+	_text(p,"请先打开主页完成关注，再点击解锁。\n游戏无法直接读取 B 站关注状态。",430,326,23,INK,1,false,700,true)
+	_text(p,"不上传任何游戏数据，仅在本机保存解锁状态。",430,386,19,SEPIA,1,false,700,true)
+	_action(p,"打开 B 站主页",220,475,280,72,_open_bilibili,28,"teal",2)
+	_action(p,"我已关注，解锁全部功能",640,475,380,72,_unlock_features,24,"red",2)
+
+func _open_bilibili() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.open('%s', '_blank')" % BILIBILI_URL)
+	else:
+		var result := OS.shell_open(BILIBILI_URL)
+		if result != OK:
+			_toast("无法打开 B 站主页，请手动搜索 ID：%s" % BILIBILI_UID,"bad")
+
+func _unlock_features() -> void:
+	save_data["features_unlocked"] = true
+	_save()
+	_close_dialog()
+	_toast("已解锁全部功能，祝你决斗愉快！")
 
 func show_trials() -> void:
 	trial_ui.open_map()

@@ -5,7 +5,9 @@ extends SceneTree
 
 class PreviewGame extends "res://scripts/main.gd":
 	func _load_progress() -> Dictionary:
-		return GameEconomy.new_save(cards)
+		var save := GameEconomy.new_save(cards)
+		save["features_unlocked"] = true
+		return save
 	func _save() -> void:
 		pass
 

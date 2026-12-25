@@ -110,6 +110,7 @@ func setup(card_list: Array, player_deck: Array, seed_value: int = 0, options: D
 		"duel_damage_used": {"player": false, "enemy": false},
 		"potion_room_used": {"player": false, "enemy": false},
 		"global_fields": {"player": "", "enemy": ""},
+		"i04_active": {"player": false, "enemy": false},
 		"global_field_turn": {"player": -1, "enemy": -1},
 		"revealed": false, "log": ["决斗开始！先手起手 4 张，后手起手 5 张。"],
 		# Per-duel player feats. The Honor Room evaluates them once the duel ends.
@@ -766,10 +767,11 @@ func _apply_card_effect(side: String, id: String, col: int) -> bool:
 			else: state.rewind_columns[side].append(col)
 			return true
 		"I04":
-			if not _get_buff(heroes[other],"intent_visible").is_empty(): _discard(side,id)
-			state.revealed = true
-			_buff(heroes[other],"intent_visible",1)
-			_log("活点地图显示：敌方单位将在本回合结束时攻击同列。")
+			if bool(state.get("i04_active", {}).get(side, false)):
+				_discard(side,id)
+				return true
+			state.i04_active[side] = true
+			_log("%s展开了活点地图：本回合显示敌方单位的当前攻击目标。" % _side_name(side))
 			return true
 		"I07":
 			if state.partner_discount[side]: _discard(side,id)
@@ -1071,6 +1073,48 @@ func _attack_target(side: String, unit: Dictionary) -> Dictionary:
 		if back.get("taunt", false): return back
 	return {} if unit.ability == "P03" else front
 
+# I04 only exposes the live attack target while the player can still change the board.
+# It deliberately mirrors the existing attack target calculation and never mutates it.
+func i04_is_visible() -> bool:
+	return bool(state.get("i04_active", {}).get("player", false)) \
+		and str(state.get("active", "")) == "player" \
+		and turn_phase.is_empty()
+
+func _i04_unit_can_attack(unit: Dictionary) -> bool:
+	var status: Dictionary = unit.get("status", {})
+	for key in ["root", "sleep", "stun", "no_attack"]:
+		if status.has(key): return false
+	return effective_attack(unit) > 0
+
+func i04_target_marker(unit: Dictionary) -> Dictionary:
+	var col := int(unit.get("col", -1))
+	if unit.is_empty() or not _i04_unit_can_attack(unit):
+		return {"kind": "blocked", "col": col}
+	var target := _attack_target("enemy", unit)
+	# Confusion is the one status that changes the real attack target after the
+	# normal column lookup. It cannot be represented as a player-facing sword or
+	# wizard marker, so use the neutral blocked mark without changing combat.
+	var status: Dictionary = unit.get("status", {})
+	if status.has("confuse"):
+		target = _first_ally("enemy", col, unit)
+		if target.is_empty(): target = unit
+	if target.is_empty():
+		return {"kind": "wizard", "col": 1}
+	if str(target.get("side", "")) == "player":
+		if str(target.get("id", "")) == "hero":
+			return {"kind": "wizard", "col": 1}
+		return {"kind": "sword", "col": int(target.get("col", col))}
+	return {"kind": "blocked", "col": col}
+
+func i04_attack_target_markers() -> Array:
+	if not i04_is_visible(): return []
+	var result: Array = []
+	for unit in get_units("enemy"):
+		var marker := i04_target_marker(unit)
+		marker["unit"] = unit
+		result.append(marker)
+	return result
+
 func _attack_phase(side: String) -> void:
 	if state.attacks_done[side]: return
 	_begin_attacks(side)
@@ -1146,9 +1190,8 @@ func _end_attacks(side: String) -> void:
 	_resolve_delayed(side)
 	_resolve_ongoing(side)
 	_expire_defenses(_other(side))
-	var opponent: Dictionary = heroes[_other(side)]
-	if not _get_buff(opponent,"intent_visible").is_empty():
-		_remove(opponent,"intent_visible")
+	if bool(state.get("i04_active", {}).get(side, false)):
+		state.i04_active[side] = false
 		_discard(side,"I04")
 
 func _restore_rewind(side: String) -> void:

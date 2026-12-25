@@ -37,6 +37,7 @@ func _run() -> void:
 	by_id = GameEconomy.card_map(cards)
 	_check_catalog()
 	_check_economy()
+	_check_i04_attack_map()
 	_check_creature_deployment()
 	_check_generated_tokens()
 	_check_new_cards()
@@ -64,6 +65,9 @@ func _check_catalog() -> void:
 	var i13: Dictionary = by_id.I13
 	_check(i13.name == "神奇动物皮箱" and int(i13.cost) == 2 and i13.target == "global", "I13 cost and target")
 	_check(i13.type == "item" and GameEconomy.price(i13) == 40, "I13 40 G item")
+	var i04: Dictionary = by_id.I04
+	_check(i04.name == "活点地图" and int(i04.cost) == 3 and i04.target == "global", "I04 cost and target")
+	_check(i04.type == "item" and GameEconomy.price(i04) == 60 and "当前攻击目标" in str(i04.effect) and "下回合" not in str(i04.effect), "I04 shows live attack targets for 60 G")
 	var expected_control := ["S02", "S04", "S05", "S13", "S14", "M04", "M10", "M11", "M12"]
 	for id in by_id:
 		_check(bool(by_id[id].get("isControl", false)) == (id in expected_control), "isControl data: " + id)
@@ -117,6 +121,33 @@ func _check_economy() -> void:
 	raw.daily_best_turns = 8
 	var normalized := GameEconomy.normalize_save(raw, cards)
 	_check(normalized.academy == "拉文克劳" and GameEconomy.daily_best(normalized, "2026-12-24") == 8, "Academy and daily records survive normalization")
+
+func _check_i04_attack_map() -> void:
+	var b := _fresh()
+	var ally := b._new_unit("P02", 0, 0, "player")
+	b.state.boards.player.append(ally)
+	var sword_enemy := b._new_unit("C01", 0, 0, "enemy")
+	var wizard_enemy := b._new_unit("C02", 1, 0, "enemy")
+	var blocked_enemy := b._new_unit("C14", 2, 0, "enemy")
+	var bound_enemy := b._new_unit("C01", 0, 1, "enemy")
+	bound_enemy.status["root"] = 1
+	b.state.boards.enemy.append(sword_enemy)
+	b.state.boards.enemy.append(wizard_enemy)
+	b.state.boards.enemy.append(blocked_enemy)
+	b.state.boards.enemy.append(bound_enemy)
+	b.state.hands.player = ["I04"]
+	b.state.mana.player = 10
+	_check(b.play_card("player", 0, 0, 0).ok, "I04 can be played as a global field")
+	_check(b.i04_is_visible(), "I04 markers are visible during the player's action phase")
+	_check(b.i04_target_marker(sword_enemy).kind == "sword", "I04 marks a front-row unit target with a red sword")
+	_check(b.i04_target_marker(wizard_enemy).kind == "wizard", "I04 marks an open column direct hit with a golden wizard")
+	_check(b.i04_target_marker(blocked_enemy).kind == "blocked" and b.i04_target_marker(bound_enemy).kind == "blocked", "I04 marks zero-attack and bound units with a gray slash")
+	ally.col = 1
+	_check(b.i04_target_marker(sword_enemy).kind == "wizard" and b.i04_target_marker(wizard_enemy).kind == "sword", "I04 recalculates after a live position change")
+	b.begin_turn_end()
+	_check(b.i04_attack_target_markers().is_empty() and not b.i04_is_visible(), "I04 markers disappear as soon as the player ends the turn")
+	var with_persistent_field := _fresh()
+	_check(_play(with_persistent_field, "I13").ok and _play(with_persistent_field, "I04").ok and with_persistent_field.state.global_fields.player == "I13", "I04 does not replace the persistent I13 field")
 
 func _check_creature_deployment() -> void:
 	var b := _fresh()

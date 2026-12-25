@@ -2,6 +2,7 @@
 extends Node
 
 const UI := preload("res://scripts/folio_ui.gd")
+const TARGET_ICON := preload("res://scripts/attack_target_icon.gd")
 const COLS := [590,960,1330]
 const TOKEN_ART := {"守护神":"S12", "把戏坊烟花":"I09"}
 const ENV_SHORT := {
@@ -180,8 +181,23 @@ func _cell(side: String, col: int, row: int, y: int) -> void:
 		if not cell.tooltip_text.is_empty(): cell.tooltip_text += "\n"
 		cell.tooltip_text += "%s  ·  %s  ·  生命 %d" % [unit.name,summary,unit.hp]
 
+	if side == "enemy" and not unit.is_empty() and engine.i04_is_visible():
+		_attack_target_marker(engine.i04_target_marker(unit), x, y)
+
 	for b in (engine.heroes[side] if hero else unit).get("buffs",[]):
 		cell.tooltip_text += "\n"+str(b.name)+(" · 剩余 %d 回合" % b.duration if b.duration else "")
+
+func _attack_target_marker(marker: Dictionary, x: int, y: int) -> void:
+	var icon := TARGET_ICON.new()
+	var kind := str(marker.get("kind", "blocked"))
+	var descriptions := {
+		"sword": "活点地图：当前攻击目标为我方单位所在列",
+		"wizard": "活点地图：当前攻击目标为我方巫师",
+		"blocked": "活点地图：该单位当前不能攻击"
+	}
+	icon.set_kind(kind, str(descriptions.get(kind, descriptions.blocked)))
+	icon.z_index = 8
+	ui._place(root, icon, x, maxf(34.0, float(y) - 124.0), 58, 58)
 
 func _token(unit: Dictionary,side: String, x: int, y: int, ratio: float, hp: int, portrait := "") -> void:
 	var token := ui._group(root,x,y,320,222)

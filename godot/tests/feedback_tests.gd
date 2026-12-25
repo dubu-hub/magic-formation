@@ -2,7 +2,10 @@
 extends SceneTree
 
 class Fixture extends "res://scripts/main.gd":
-	func _load_progress() -> Dictionary: return GameEconomy.new_save(cards)
+	func _load_progress() -> Dictionary:
+		var save := GameEconomy.new_save(cards)
+		save["features_unlocked"] = true
+		return save
 	func _save() -> void:
 		if preview_spell != "": push_error("A preview wrote to the save")
 

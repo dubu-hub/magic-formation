@@ -1,7 +1,10 @@
 extends SceneTree
 
 class TestGame extends "res://scripts/main.gd":
-	func _load_progress() -> Dictionary: return GameEconomy.new_save(cards)
+	func _load_progress() -> Dictionary:
+		var save := GameEconomy.new_save(cards)
+		save["features_unlocked"] = true
+		return save
 	func _save() -> void: pass
 
 func _initialize() -> void:

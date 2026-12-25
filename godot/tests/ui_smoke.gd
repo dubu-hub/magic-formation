@@ -6,7 +6,9 @@ const Daily := preload("res://scripts/daily_challenge.gd")
 
 class PreviewGame extends "res://scripts/main.gd":
 	func _load_progress() -> Dictionary:
-		return GameEconomy.new_save(cards)
+		var save := GameEconomy.new_save(cards)
+		save["features_unlocked"] = true
+		return save
 	func _save() -> void:
 		pass
 
@@ -298,6 +300,7 @@ func _ranking() -> void:
 
 func _battle() -> void:
 	game.save_data = GameEconomy.new_save(game.cards)
+	game.save_data["features_unlocked"] = true
 	GameEconomy.sync_daily(game.save_data,game.cards)
 	await _click("开始决斗")
 	_check(is_instance_valid(game.dialog) and game.prebattle_ui.mode == "normal" and game.prebattle_ui.rolling, "Normal duel starts with the random environment reel")

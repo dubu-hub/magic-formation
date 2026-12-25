@@ -68,6 +68,8 @@ static func new_save(cards: Array) -> Dictionary:
 		"trials": GameTrials.new_state(),
 		"honors": GameHonors.new_state(),
 		"academy": "",
+		# New installs stay at the follow gate until the player confirms the unlock.
+		"features_unlocked": false,
 		"daily_best": {},
 		"daily_best_turns": 0
 	}
@@ -87,6 +89,7 @@ static func normalize_save(raw: Variant, cards: Array) -> Dictionary:
 		s["matches"] = []
 	if not str(s.get("academy", "")) in Rules.ACADEMIES:
 		s["academy"] = ""
+	s["features_unlocked"] = bool(s.get("features_unlocked", false))
 	if typeof(s.get("daily_best", null)) != TYPE_DICTIONARY:
 		s["daily_best"] = {}
 	else:
